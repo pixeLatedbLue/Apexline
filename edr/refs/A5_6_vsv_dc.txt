@@ -1,0 +1,47 @@
+A5.6.1​          All teams must submit a video showing the vehicle driving prior to the competition. The
+         video must be submitted before the deadline specified on the competition website.
+A5.6.2​          [DC ONLY] The vehicle must instead drive in autonomous mode. No manual mode VSV is
+         necessary.
+A5.6.3​          The video must show the following sequences in the described order:
+          ●​ Standing still
+          ●​ 360◦ video around the vehicle (close up, may overlap with the following two bullet
+             points)
+          ●​ [EV ONLY] Activate TS
+          ●​ [CV ONLY] Start engine
+          ●​ Straight driving, minimum distance is 30 m, minimum speed is 10 km/h for vehicles
+             with driver
+          ●​ Full stop
+          ●​ 180◦ cornering
+          ●​ Straight driving back to start point, minimum speed is 10 km/h for vehicles with driver
+          ●​ [DC ONLY] At the end of the VSV, the vehicle must be stopped by an emergency brake
+             maneuver, see T15.
+          ●​ Standing still, [CV ONLY] engine off / [EV ONLY] TS deactivated
+A5.6.4​          The video must fulfill the following criteria:
+          ●​ Continuous video from a third person view - no assembled sequences
+          ●​ Vehicle must be clearly visible (light, video resolution, landscape mode, frames and
+             frequency)
+          ●​ Vehicle must run under its own power
+          ●​ Driving must follow A6.4.4
+          ●​ Vehicle must be presented in ready-to-race conditions incl. body work
+          ●​ No crossing in front of the vehicle after [EV ONLY] TS activated / [CV ONLY] engine
+             started
+          ●​ [EV ONLY] Tractive System Active Light (TSAL), [DC ONLY] ASSI, and brake
+             light, must be clearly visible in the video
+          ●​ [EV ONLY] Ready-to-drive (R2D) sound must be audible in the video
+          ●​ [DC ONLY] In addition to the third person view, an onboard view and a visualization
+             of the vehicle’s environment perception and path planning must be shown in split
+             screen. All parts must be time synchronized.
+          ●​ Must not exceed a length of 60 seconds.
+          ●​ File format must be .pdf.
+A5.6.5​          If a team fails only the [DC ONLY] part, it will only be de-registered from the DC.
+A5.6.6​          The VSV must be uploaded on a video sharing platform of your choice (Youtube, Vimeo
+         etc.). Please do not upload on Google Drive. The video link must be publicly accessible. If
+         uploaded on Youtube, the privacy setting of the video must be changed to 'Unlisted' so that
+         only those with the link can view the video and it will not be displayed publicly on your
+         channel as well. The link to the VSV should be submitted within a document consisting of
+         only 1 (one) A4 page. The document must only include the VSV link. No additional
+         external links to be added.
+A5.6.7​          A team which uploads a VSV with a previous year vehicle will be de-registered from the
+         competition.
+A5.7​            Team Member Information (TMI)
+A5.7.1​          All team members who plan on attending the competition on-site or who would like to

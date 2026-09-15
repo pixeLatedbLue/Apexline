@@ -1,0 +1,89 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Global Options:
+    Fixed Frame: odom
+    Frame Rate: 30
+    Background Color: 33; 33; 33
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 5
+      Plane Cell Count: 40
+      Color: 80; 80; 80
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: true
+      Marker Scale: 1
+    - Class: rviz_default_plugins/RobotModel
+      Name: Car
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Cones
+      Enabled: true
+      Topic:
+        Value: /viz/cones
+        Depth: 5
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Marker
+      Name: HUD
+      Enabled: true
+      Topic:
+        Value: /viz/hud
+        Depth: 5
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Planned Path
+      Enabled: true
+      Topic:
+        Value: /planning/path
+        Depth: 5
+        Reliability Policy: Reliable
+      Color: 0; 255; 0
+      Line Style: Billboards
+      Line Width: 0.1
+    - Class: rviz_default_plugins/PointCloud2
+      Name: LiDAR
+      Enabled: false
+      Topic:
+        Value: /lidar/points
+        Depth: 5
+        Reliability Policy: Best Effort
+      Size (m): 0.05
+      Style: Points
+    - Class: rviz_default_plugins/Image
+      Name: Camera
+      Enabled: true
+      Topic:
+        Value: /camera/image_raw
+        Depth: 5
+        Reliability Policy: Best Effort
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 30
+      Pitch: 1.2
+      Yaw: 3.1
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+Window Geometry:
+  Height: 900
+  Width: 1400
+  Camera:
+    collapsed: false
+  Displays:
+    collapsed: false

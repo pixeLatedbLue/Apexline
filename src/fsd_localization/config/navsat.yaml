@@ -1,0 +1,18 @@
+# navsat_transform_node: turns GPS fixes into an odometry message the map EKF
+# can fuse. Pairs the first GPS fix + IMU heading to anchor the local map frame.
+#
+# Set magnetic_declination_radians and yaw_offset for your site/IMU. If your IMU
+# already reports true-north yaw in the ENU frame, use_odometry_yaw can stay
+# false and yaw_offset 0.
+
+navsat_transform_node:
+  ros__parameters:
+    frequency: 30.0
+    delay: 3.0
+    magnetic_declination_radians: 0.0
+    yaw_offset: 0.0
+    zero_altitude: true
+    broadcast_utm_transform: false
+    publish_filtered_gps: true
+    use_odometry_yaw: false
+    wait_for_datum: false

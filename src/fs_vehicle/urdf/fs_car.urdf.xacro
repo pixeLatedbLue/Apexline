@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!--
+  fs_car.urdf.xacro
+  ─────────────────
+  Formula Student car URDF for ROS2 Jazzy + Gazebo Sim 8 (Harmonic).
+
+  Body:    ITR27 CAD chassis + 18in wheels (use_cad_body:=false for legacy mesh)
+  Drive:   Ackermann steering  (gz-sim-ackermann-steering-system)
+  Sensors: 32-ch LiDAR · front camera · IMU
+  Bridge:  see config/ros_gz_bridge.yaml for topic mappings
+
+  Vehicle-dynamics inputs (override at launch, e.g. sim.launch.py mass:=150
+  tire_mu:=1.6 max_accel:=6.0):
+-->
+<robot name="fs_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ── Vehicle-dynamics arguments ─────────────────────────────── -->
+  <xacro:arg name="wheel_radius"   default="0.2286"/>  <!-- 18in tyre, metres -->
+  <xacro:arg name="wheel_base"     default="1.58"/>
+  <xacro:arg name="chassis_width"  default="1.6"/>
+  <xacro:arg name="wheel_width"    default="0.193"/>
+  <xacro:arg name="mass"           default="140"/>     <!-- chassis mass, kg -->
+  <xacro:arg name="tire_mu"        default="2.0"/>      <!-- tyre friction coeff -->
+  <xacro:arg name="steering_limit" default="0.5"/>      <!-- max steer, rad -->
+  <xacro:arg name="max_accel"      default="4.0"/>      <!-- m/s^2 -->
+  <xacro:arg name="max_decel"      default="8.0"/>      <!-- m/s^2 (braking) -->
+  <xacro:arg name="max_velocity"   default="30.0"/>     <!-- m/s -->
+  <xacro:arg name="use_cad_body"   default="true"/>
+  <xacro:arg name="enable_lidar"   default="true"/>     <!-- false = big perf win -->
+  <xacro:arg name="enable_camera"  default="true"/>
+  <!-- drive_mode: "velocity" (legacy /cmd_vel, forced wheel speed) or
+       "torque" (physical: /cmd_drive wheel torques, grip limits emerge) -->
+  <xacro:arg name="drive_mode"     default="velocity"/>
+
+  <xacro:property name="p_wheel_radius"   value="$(arg wheel_radius)"/>
+  <xacro:property name="p_wheel_base"     value="$(arg wheel_base)"/>
+  <xacro:property name="p_chassis_width"  value="$(arg chassis_width)"/>
+  <xacro:property name="p_wheel_width"    value="$(arg wheel_width)"/>
+  <xacro:property name="p_steering_limit" value="$(arg steering_limit)"/>
+  <xacro:property name="p_max_accel"      value="$(arg max_accel)"/>
+  <xacro:property name="p_max_decel"      value="$(arg max_decel)"/>
+  <xacro:property name="p_max_velocity"   value="$(arg max_velocity)"/>
+  <!-- kingpin / wheel separation = chassis width minus one wheel width -->
+  <xacro:property name="p_wheel_sep"      value="${p_chassis_width - p_wheel_width}"/>
+
+  <!-- ── Sub-components ─────────────────────────────────────────── -->
+  <xacro:include filename="$(find fs_vehicle)/urdf/chassis.urdf.xacro"/>
+  <xacro:include filename="$(find fs_vehicle)/urdf/wheels.urdf.xacro"/>
+  <xacro:include filename="$(find fs_vehicle)/urdf/sensors.urdf.xacro"/>
+
+  <!-- ── Assemble car ───────────────────────────────────────────── -->
+  <xacro:chassis base_frame="base_link"
+                 wheel_radius="$(arg wheel_radius)"
+                 mass="$(arg mass)"
+                 use_cad_body="$(arg use_cad_body)"/>
+  <xacro:wheels  chassis_width="$(arg chassis_width)"
+                 wheelbase="$(arg wheel_base)"
+                 wheel_radius="$(arg wheel_radius)"
+                 wheel_width="$(arg wheel_width)"
+                 tire_mu="$(arg tire_mu)"
+                 steering_limit="$(arg steering_limit)"
+                 use_cad_body="$(arg use_cad_body)"/>
+
+  <!--
+    Sensor mount positions (chassis origin = centre of wheelbase, axle height):
+      IMU    — at chassis centre,              0.0   0.0  0.0
+      LiDAR  — AMZ-style nose pylon position,  1.45  0.0  0.25 (-3 deg pitch)
+      Camera — rear of cockpit surround,      -0.37  0.0  0.90
+  -->
+  <xacro:imu_sensor    parent="chassis" xyz="0.0   0.0  0.0"/>
+  <xacro:if value="$(arg enable_lidar)">
+    <xacro:lidar_sensor  parent="chassis" xyz="1.45  0.0  0.25" rpy="0 -0.052 0"/>
+  </xacro:if>
+  <xacro:if value="$(arg enable_camera)">
+    <xacro:camera_sensor parent="chassis" xyz="-0.37 0.0  0.90"/>
+  </xacro:if>
+
+  <!-- ── Gazebo Harmonic plugins ────────────────────────────────── -->
+
+  <!--
+    OdometryPublisher — publishes /odometry/wheels (+ TF odom -> base_link).
+
+    NOTE: the stock gz-sim-ackermann-steering-system used to live here and was
+    REMOVED. It bound to the SAME four joints as FsAckermannDrive below, and
+    since nothing ever publishes its command topic it kept writing its default
+    zero-velocity / zero-steer JointVelocityCmd to those joints every physics
+    tick, fighting FsAckermannDrive -> the car juddered and zig-zagged in Gazebo
+    (the planned path in RViz was fine; only the actuation was corrupted).
+    It was also the sole source of /odometry/wheels, hence this publisher, which
+    reports odometry WITHOUT touching any joint. Drive + steering are now owned
+    exclusively by FsAckermannDrive.
+
+    Realism note: this reports the model pose (GROUND TRUTH) rather than
+    integrated wheel encoders, so it no longer accumulates the wheel-slip drift
+    the old plugin had. Consequence: the slam_ekf estimation layer now has no
+    drift to correct and its cone-matching correction actually INJECTS error
+    (measured ~1.75 m mean, 3.3 m peak), so run the stack with use_ekf:=false
+    while this publisher is in use. If you want drift realism back, use the
+    stock AckermannSteering as the SOLE controller instead (its <topic> takes a
+    gz.msgs.Twist, so point it at /cmd_vel) and delete FsAckermannDrive.
+  -->
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/odometry/wheels</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <dimensions>2</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+
+  <!--
+    FsAckermannDrive — custom gz-sim8 plugin (fs_vehicle_plugins package).
+    • Subscribes to /cmd_vel (gz.msgs.Twist, bridged from ROS2)
+    • Drives rear wheels via JointVelocityCmd
+    • Steers front hinge joints via Ackermann geometry + P-velocity controller
+    Use teleop_twist_keyboard on /cmd_vel for manual testing.
+  -->
+  <gazebo>
+    <plugin filename="FsAckermannDrive"
+            name="fs_plugins::FsAckermannDrive">
+      <topic>/cmd_vel</topic>
+      <drive_mode>$(arg drive_mode)</drive_mode>
+      <drive_topic>/cmd_drive</drive_topic>
+      <brake_bias_front>0.6</brake_bias_front>
+      <max_drive_torque>600.0</max_drive_torque>
+      <max_brake_torque>1200.0</max_brake_torque>
+      <wheel_radius>${p_wheel_radius}</wheel_radius>
+      <wheel_base>${p_wheel_base}</wheel_base>
+      <wheel_sep>${p_wheel_sep}</wheel_sep>
+      <max_steer>${p_steering_limit}</max_steer>
+      <steer_kp>8.0</steer_kp>
+      <max_steer_rate>3.0</max_steer_rate>
+      <max_accel>${p_max_accel}</max_accel>
+      <max_decel>${p_max_decel}</max_decel>
+    </plugin>
+  </gazebo>
+
+  <!--
+    JointStatePublisher
+    Publishes all joint positions/velocities to:
+    /world/<world_name>/model/fs_car/joint_state  (gz.msgs.Model)
+    — bridged to /joint_states (sensor_msgs/JointState) via ros_gz_bridge
+  -->
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher"/>
+  </gazebo>
+
+</robot>

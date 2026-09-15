@@ -1,0 +1,7 @@
+T1.4.1 ​         Manual Mode– a vehicle is in manual mode when driven by a human driver. In this case the
+         ASMS must be off (AS deactivated).
+T1.4.2​          Autonomous Mode– a vehicle is in autonomous mode when the AS is activated. When a
+         vehicle is in autonomous mode, there must be no person inside the vehicle.
+T2​              GENERAL DESIGN REQUIREMENTS
+T2.1​            Vehicle Configuration
+T2.1.1​          The vehicle must be designed and fabricated in accordance with good engineering practices.

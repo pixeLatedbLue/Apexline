@@ -1,0 +1,124 @@
+IN6.1.1​         The following items are required at Autonomous System Inspection
+          ●​   Data sheets for all perception sensors
+          ●​   Documents which proof that all perception sensors meet local legislation
+          ●​   RES remote control
+          ●​   ASF
+          ●​   Tools needed for the (dis)assembly of parts for Autonomous System Inspection
+          ●​   Print-outs of rule questions (if applicable)
+IN7​             TILT TEST
+IN7.1​           Tilt Test Procedure
+IN7.1.1​         The tilt test will be conducted with the tallest driver fully strapped in normal driving
+         position.
+IN7.1.2​         The tilt test will be conducted with all vehicle fluids at their maximum fill level.
+IN7.1.3​         The vehicle will be placed upon the tilt table and to an angle of 60°. There must be no fluid
+         leaks and all wheels must remain in contact with the tilt table surface.
+IN8​             VEHICLE WEIGHING
+IN8.1​           Vehicle Weighing Procedure
+IN8.1.1​         All vehicles must be weighed in ready-to-race condition.
+IN8.1.2​         All fluids must be at their maximum fill level for weighing.
+IN9​             [EV ONLY] RAIN TEST
+IN9.1​           Rain Test General Definitions
+IN9.1.1​         Vehicles must have passed electrical inspection, see IN4, to attempt the rain test.
+IN9.2​           Rain Test Procedure
+IN9.2.1​         The vehicle must be in ready-to-race condition. All components and constructions used to
+         protect the vehicle from water during the rain test must be used during the entire
+         competition. Any fans (if applicable) must be switched on.
+IN9.2.2​         The tractive system must be active during the rain test.
+IN9.2.3​         The vehicle must be jacked up using the jacks (see T13.2) and all driven wheels must be
+         removed.
+IN9.2.4​         The vehicle must not be in ready-to-drive mode (see EV4.11).
+IN9.2.5​         The test will be conducted without a driver.
+IN9.2.6​         Water will be sprayed at the vehicle from any possible direction. The water spray is similar
+         to a vehicle driving in rain and not a direct high-pressure stream of water.
+IN9.2.7​         The test is passed if the IMD is not triggered and the TS is still active, see EV4.11.1, while
+         water is sprayed at the vehicle for 120s and 120s after the water spray has stopped.
+IN10​            [CV ONLY] NOISE TEST
+IN10.1​          Noise Test Procedure
+IN10.1.1​        The sound level will be measured during a static test.
+IN10.1.2​        The vehicle must be compliant at all engine speeds up to the maximum test speed (see
+         CV3.2.1).
+IN10.1.3​        Teams must bring a laptop to indicate the engine speed measured by the Electronic Control
+         Unit (ECU).
+IN10.1.4 ​ Measurements will be made with a free-field microphone placed free from obstructions at
+   the exhaust outlet level, 0.5 m from the end of the exhaust outlet, at an angle of 45° with the
+   outlet in the horizontal plane.
+IN10.1.5 ​ Where more than one exhaust outlet is present, the test will be repeated for each exhaust
+   and the highest reading will be used.
+IN10.1.6 ​ If the exhaust has any form of active tuning or throttling device or system, it must be
+   compliant with the rules in all positions. Manually adjustable tuning devices must require
+   tools to change them and must not be moved or modified after the noise test is passed. The
+   position of the device must be visible to the officials and manually operable by the officials
+   during the noise test.
+IN10.1.7 ​ The test will be run with the gearbox in neutral. During this test the vehicle must be jacked
+   up using the jack (see T13.2).
+IN10.1.8 ​ After passing the noise test the function of the master switch, the cockpit-mounted
+   shutdown button and the inertia switch will be tested.
+IN10.1.9 ​ After passing IN9.1.8 the air tightness of the intake system will be tested by closing off the
+   inlet after which the engine must stall.
+IN11​            BRAKE TEST
+IN11.1​          Brake Test Procedure
+IN11.1.1​        Lock all four wheels and stop the vehicle in a straight line at the end of an acceleration run
+         specified by the officials.
+IN11.1.2​        [CV ONLY] The vehicle must come to standstill without stalling the engine.
+IN11.1.3​        [EV ONLY] After accelerating, the TS must be switched off by the driver, using the cockpit
+         mounted shutdown button, and the driver must brake using only the mechanical brakes.
+IN11.1.4​        After the Brake Test, the vehicle must be able to continue driving under its own power
+         without external assistance.
+IN11.1.5​        The brake light and TSAL illumination will be checked and the officials will verify if the
+         illumination is satisfactory for external observation.
+IN11.1.6​        [EV ONLY] The ready-to-drive sound will be checked and the officials will verify if the
+         sound level is satisfactory.
+IN11.1.7​        During the Brake Test, tire pressure may be max. 1.0bar above cold pressure before any
+         dynamic event and must never exceed the manufacturer’s limit.
+IN11.1.8​        If the vehicle is unable to pass the test after three attempts, the vehicle must be repaired and
+         then brought back for retesting.
+IN11.2​          EBS Test
+IN11.2.1​        The EBS performance will be tested dynamically and must demonstrate the performance
+         described in T15.4.
+IN11.2.2​        The test will be performed in a straight line marked with cones similar to Acceleration.
+IN11.2.3​        During the Brake Test, the vehicle must accelerate in autonomous mode up to at least
+         40km/h within 20m. From the point where the RES is triggered, the vehicle must come to a
+         safe stop within a maximum distance that corresponds to the Emergency Brake System
+         Performance requirements according to T15.4.
+IN11.2.4​        In case of wet track conditions, the stopping distance will be scaled by the officials
+         dependent on the friction level of the track.
+IN11.2.5​        The EBS Test is conducted after all other elements of IN11 have been passed.
+IN12​            POST EVENT INSPECTION
+IN12.1​          Post Event Inspection Procedure
+IN12.1.1​        The officials reserve the right to impound any vehicle at any time during or after any of the
+         dynamic events to check for compliance with the rules. If necessary the vehicle will remain
+         with the officials until the violation of the rule was discussed with the team.
+IN12.1.2​        After the endurance event, the vehicle must be placed in parcfermé where no team member
+         may access the vehicle.
+IN12.1.3​        During and after any dynamic event, the vehicle must be in compliance with the rules.
+IN12.1.4​        For each violation of the rules, the team receives a separate penalty as follows:
+          ●​ Group A: Violation of the rules without advantage for the team
+          ●​ Group B: Violation of the rules with advantage for the team (e.g. aerodynamic device)
+                                   Acceleration        Skidpad   Autocross   Endurance
+                   Group A         0.3 s               0.2 s     2s          30 s
+                   Group B         1s                  0.6 s     5s          2 min
+         The penalty applies to all runs since the vehicle entered the dynamic area the last time.
+IN12.1.5​        Violation of the rules concerning safety or the environment (e.g. BOTS, safety harness
+         issues, ground clearance, fluid leaks, other than plain water, noise) results in a Disqualified
+         (DQ) since entering the dynamic area.
+IN12.1.6​        Losing a part of the vehicle on the track will result in DQ for that particular run.
+IN12.1.7​        Changes in vehicle weight of more than ±5 kg compared to the official technical inspection
+         weight (see IN7) results in a 20 point penalty for each kg the tolerance is exceeded by. E.g.
+         a weight difference of ±6.2 kg results in a 40 point penalty.
+IN12.1.8​        [DC ONLY] If the Autonomous System Inspection is passed, the vehicle must be able to
+         fully execute the Inspection Mission, see T14.10.2, during Post Inspection after any
+         dynamic discipline. To achieve this, the vehicle may be modified according to IN1.5.1.
+         Violation will result in DQ.
+IN12.1.9​        [EV ONLY] The vehicle must be able to enter R2D mode, see EV4.11, for all tests
+         requiring this mode during Post Inspection. This capability must be maintained under all
+         circumstances for at least 15min and without any modifications to the vehicle. Violation
+         will result in DQ.
+IN12.1.10​ [EV ONLY] Directly after endurance and leaving parc fermé, every team must come back
+   to the charging area to disassemble the temperature logging device (if used by the
+   competition) from the TS accumulator (see EV5.8.5).
+IN12.1.11​ Directly after endurance and leaving parc fermé, the data logger see EV4.6 or T14.2 will be
+   disassembled from the vehicle.
+S​           STATIC EVENTS
+S1​              BUSINESS PLAN PRESENTATION EVENT (BPP)
+S1.1​            Business Plan Presentation Objective
+S1.1.1​          The objective of the BPP is to assess the team’s ability to develop, present and defend a

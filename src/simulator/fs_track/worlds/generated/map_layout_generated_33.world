@@ -1,0 +1,3050 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="fs_world_33">
+    <!-- 10 ms step = 100 Hz physics.  FS cars run at < 20 m/s so 100 Hz gives
+         plenty of accuracy while reducing solver load by 20% vs the old 125 Hz. -->
+    <physics name="10ms" type="ignored">
+      <max_step_size>0.010</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>100</real_time_update_rate>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <!-- Contact plugin removed: nothing in the pipeline subscribes to contact
+         topics, so it was tracking and publishing ~350 cone-ground contact pairs
+         per physics step for no benefit. Re-add when cone-hit detection is needed. -->
+
+    <gui fullscreen="false">
+      <!-- Gazebo Harmonic 3D view: MinimalScene plus the helper plugins it
+           needs. GzScene3D is deprecated in gz-sim 8 and shows as a broken,
+           half-height panel, which is why the old UI had a grey empty band. -->
+      <plugin name="3D View" filename="MinimalScene">
+        <gz-gui>
+          <title>3D View</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <ambient_light>0.75 0.75 0.75</ambient_light>
+        <background_color>0.78 0.85 0.92</background_color>
+        <camera_pose>-16.000 0.000 8.000 0 0.42 0</camera_pose>
+        <camera_clip>
+          <near>0.08</near>
+          <far>4000</far>
+        </camera_clip>
+      </plugin>
+      <plugin name="Scene Manager" filename="GzSceneManager">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name="Interactive view control" filename="InteractiveViewControl">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name="Camera tracking" filename="CameraTracking">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin name="World control" filename="WorldControl">
+        <gz-gui>
+          <title>World control</title>
+          <property type="bool" key="showTitleBar">0</property>
+          <property type="bool" key="resizable">0</property>
+          <property type="double" key="height">72</property>
+          <property type="double" key="width">121</property>
+          <property type="double" key="z">1</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View">
+            <line own="left" target="left"/>
+            <line own="bottom" target="bottom"/>
+          </anchors>
+        </gz-gui>
+        <play_pause>1</play_pause>
+        <step>1</step>
+        <start_paused>0</start_paused>
+      </plugin>
+      <plugin name="World stats" filename="WorldStats">
+        <gz-gui>
+          <title>World stats</title>
+          <property type="bool" key="showTitleBar">0</property>
+          <property type="bool" key="resizable">0</property>
+          <property type="double" key="height">110</property>
+          <property type="double" key="width">290</property>
+          <property type="double" key="z">1</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View">
+            <line own="right" target="right"/>
+            <line own="bottom" target="bottom"/>
+          </anchors>
+        </gz-gui>
+        <sim_time>1</sim_time>
+        <real_time>1</real_time>
+        <real_time_factor>1</real_time_factor>
+        <iterations>1</iterations>
+      </plugin>
+      <!-- EntityTree removed: ~190 cone entries made it useless clutter and ate
+           a third of the window. Re-add <plugin filename="EntityTree"/> if needed. -->
+    </gui>
+
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.78 0.85 0.92 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>600 600</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.3</mu>
+                <mu2>1.3</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>600 600</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.25 0.25 0.25 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_1">
+      <static>true</static>
+      <pose>-1.1563 4.3688 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_2">
+      <static>true</static>
+      <pose>-2.0970 8.6718 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_3">
+      <static>true</static>
+      <pose>-3.8425 13.0229 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_4">
+      <static>true</static>
+      <pose>-6.0772 17.2628 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_5">
+      <static>true</static>
+      <pose>-8.6127 21.3723 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_6">
+      <static>true</static>
+      <pose>-11.3813 25.4059 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_7">
+      <static>true</static>
+      <pose>-14.3318 29.3763 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_8">
+      <static>true</static>
+      <pose>-17.3985 33.2657 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_9">
+      <static>true</static>
+      <pose>-20.5465 37.0724 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_10">
+      <static>true</static>
+      <pose>-23.7890 40.8436 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_11">
+      <static>true</static>
+      <pose>-27.0866 44.5622 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_12">
+      <static>true</static>
+      <pose>-30.4287 48.2374 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_13">
+      <static>true</static>
+      <pose>-33.8149 51.8910 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_14">
+      <static>true</static>
+      <pose>-37.2279 55.5357 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_15">
+      <static>true</static>
+      <pose>-40.6573 59.1576 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_16">
+      <static>true</static>
+      <pose>-44.1200 62.7337 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_17">
+      <static>true</static>
+      <pose>-47.6348 66.2459 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_18">
+      <static>true</static>
+      <pose>-51.2193 69.6731 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_19">
+      <static>true</static>
+      <pose>-54.8911 72.9886 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_20">
+      <static>true</static>
+      <pose>-58.6694 76.1565 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_21">
+      <static>true</static>
+      <pose>-62.5751 79.1259 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_22">
+      <static>true</static>
+      <pose>-66.6317 81.8201 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_23">
+      <static>true</static>
+      <pose>-70.8368 84.1043 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_24">
+      <static>true</static>
+      <pose>-75.2347 85.8181 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_25">
+      <static>true</static>
+      <pose>-79.7286 86.6458 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_26">
+      <static>true</static>
+      <pose>-84.1319 86.2520 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_27">
+      <static>true</static>
+      <pose>-88.3039 84.7050 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_28">
+      <static>true</static>
+      <pose>-92.3074 82.3514 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_29">
+      <static>true</static>
+      <pose>-96.1059 79.4660 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_30">
+      <static>true</static>
+      <pose>-99.7073 76.2371 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_31">
+      <static>true</static>
+      <pose>-103.1692 72.7732 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_32">
+      <static>true</static>
+      <pose>-106.5110 69.1590 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_33">
+      <static>true</static>
+      <pose>-109.7820 65.4384 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_34">
+      <static>true</static>
+      <pose>-113.0144 61.6553 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_35">
+      <static>true</static>
+      <pose>-116.2487 57.8453 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_36">
+      <static>true</static>
+      <pose>-119.5066 54.0836 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_37">
+      <static>true</static>
+      <pose>-122.8348 50.4404 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_38">
+      <static>true</static>
+      <pose>-126.2657 46.8592 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_39">
+      <static>true</static>
+      <pose>-129.7418 43.2707 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_40">
+      <static>true</static>
+      <pose>-133.1582 39.6612 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_41">
+      <static>true</static>
+      <pose>-136.4438 35.9801 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_42">
+      <static>true</static>
+      <pose>-139.5161 32.1742 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_43">
+      <static>true</static>
+      <pose>-142.2625 28.1935 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_44">
+      <static>true</static>
+      <pose>-144.5079 24.0081 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_45">
+      <static>true</static>
+      <pose>-146.0512 19.6073 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_46">
+      <static>true</static>
+      <pose>-146.6511 15.0876 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_47">
+      <static>true</static>
+      <pose>-146.2921 10.5504 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_48">
+      <static>true</static>
+      <pose>-145.2203 5.9810 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_49">
+      <static>true</static>
+      <pose>-143.6327 1.4663 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_50">
+      <static>true</static>
+      <pose>-141.6684 -2.9639 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_51">
+      <static>true</static>
+      <pose>-139.4198 -7.3016 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_52">
+      <static>true</static>
+      <pose>-136.9616 -11.5301 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_53">
+      <static>true</static>
+      <pose>-134.3286 -15.6800 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_54">
+      <static>true</static>
+      <pose>-131.5490 -19.7646 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_55">
+      <static>true</static>
+      <pose>-128.6538 -23.7796 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_56">
+      <static>true</static>
+      <pose>-125.6622 -27.7320 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_57">
+      <static>true</static>
+      <pose>-122.5877 -31.6277 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_58">
+      <static>true</static>
+      <pose>-119.4468 -35.4748 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_59">
+      <static>true</static>
+      <pose>-116.2513 -39.2908 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_60">
+      <static>true</static>
+      <pose>-113.0033 -43.0513 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_61">
+      <static>true</static>
+      <pose>-109.6862 -46.7386 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_62">
+      <static>true</static>
+      <pose>-106.2907 -50.3220 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_63">
+      <static>true</static>
+      <pose>-102.7803 -53.7927 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_64">
+      <static>true</static>
+      <pose>-99.1413 -57.0956 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_65">
+      <static>true</static>
+      <pose>-95.3487 -60.1453 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_66">
+      <static>true</static>
+      <pose>-91.3481 -62.8334 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_67">
+      <static>true</static>
+      <pose>-87.1204 -64.8962 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_68">
+      <static>true</static>
+      <pose>-82.7658 -65.8020 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_69">
+      <static>true</static>
+      <pose>-79.0765 -64.8798 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_70">
+      <static>true</static>
+      <pose>-75.9393 -62.1586 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_71">
+      <static>true</static>
+      <pose>-73.3027 -58.5021 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_72">
+      <static>true</static>
+      <pose>-70.9359 -54.3335 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_73">
+      <static>true</static>
+      <pose>-68.7432 -49.9448 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_74">
+      <static>true</static>
+      <pose>-66.6187 -45.4619 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_75">
+      <static>true</static>
+      <pose>-64.4703 -40.9548 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_76">
+      <static>true</static>
+      <pose>-62.2397 -36.5317 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_77">
+      <static>true</static>
+      <pose>-59.8411 -32.2495 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_78">
+      <static>true</static>
+      <pose>-57.1904 -28.2153 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_79">
+      <static>true</static>
+      <pose>-54.1798 -24.5410 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_80">
+      <static>true</static>
+      <pose>-50.7329 -21.4658 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_81">
+      <static>true</static>
+      <pose>-46.8090 -18.9991 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_82">
+      <static>true</static>
+      <pose>-42.5157 -16.9643 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_83">
+      <static>true</static>
+      <pose>-37.9792 -15.2408 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_84">
+      <static>true</static>
+      <pose>-33.2999 -13.7380 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_85">
+      <static>true</static>
+      <pose>-28.5374 -12.3685 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_86">
+      <static>true</static>
+      <pose>-23.7275 -11.0502 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_87">
+      <static>true</static>
+      <pose>-18.9319 -9.7072 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_88">
+      <static>true</static>
+      <pose>-14.2184 -8.2436 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_89">
+      <static>true</static>
+      <pose>-9.6837 -6.5283 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_90">
+      <static>true</static>
+      <pose>-5.5104 -4.3323 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_91">
+      <static>true</static>
+      <pose>-2.3136 -1.3532 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_blue.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_92">
+      <static>true</static>
+      <pose>1.9011 3.7176 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_93">
+      <static>true</static>
+      <pose>1.2349 7.9694 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_94">
+      <static>true</static>
+      <pose>-0.2665 12.3561 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_95">
+      <static>true</static>
+      <pose>-2.3162 16.6589 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_96">
+      <static>true</static>
+      <pose>-4.7392 20.8703 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_97">
+      <static>true</static>
+      <pose>-7.4211 24.9805 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_98">
+      <static>true</static>
+      <pose>-10.2830 28.9908 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_99">
+      <static>true</static>
+      <pose>-13.2839 32.9205 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_100">
+      <static>true</static>
+      <pose>-16.3757 36.7553 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_101">
+      <static>true</static>
+      <pose>-19.5745 40.5587 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_102">
+      <static>true</static>
+      <pose>-22.8351 44.3025 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_103">
+      <static>true</static>
+      <pose>-26.1489 47.9995 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_104">
+      <static>true</static>
+      <pose>-29.5157 51.6719 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_105">
+      <static>true</static>
+      <pose>-32.9141 55.3206 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_106">
+      <static>true</static>
+      <pose>-36.3340 58.9621 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_107">
+      <static>true</static>
+      <pose>-39.7713 62.5665 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_108">
+      <static>true</static>
+      <pose>-43.2491 66.1195 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_109">
+      <static>true</static>
+      <pose>-46.7833 69.6012 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_110">
+      <static>true</static>
+      <pose>-50.3886 72.9880 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_111">
+      <static>true</static>
+      <pose>-54.0816 76.2520 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_112">
+      <static>true</static>
+      <pose>-57.8846 79.3598 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_113">
+      <static>true</static>
+      <pose>-61.8280 82.2675 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_114">
+      <static>true</static>
+      <pose>-65.9188 84.8886 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_115">
+      <static>true</static>
+      <pose>-70.1653 87.0946 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_116">
+      <static>true</static>
+      <pose>-74.5855 88.7495 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_117">
+      <static>true</static>
+      <pose>-79.0769 89.5975 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_118">
+      <static>true</static>
+      <pose>-83.4999 89.4411 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_119">
+      <static>true</static>
+      <pose>-87.6896 88.2571 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_120">
+      <static>true</static>
+      <pose>-91.8160 86.2163 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_121">
+      <static>true</static>
+      <pose>-95.7314 83.5897 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_122">
+      <static>true</static>
+      <pose>-99.4593 80.5441 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_123">
+      <static>true</static>
+      <pose>-102.9986 77.2239 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_124">
+      <static>true</static>
+      <pose>-106.4168 73.7043 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_125">
+      <static>true</static>
+      <pose>-109.7373 70.0495 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_126">
+      <static>true</static>
+      <pose>-112.9874 66.3125 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_127">
+      <static>true</static>
+      <pose>-116.2148 62.5192 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_128">
+      <static>true</static>
+      <pose>-119.4535 58.7147 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_129">
+      <static>true</static>
+      <pose>-122.7287 54.9791 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_130">
+      <static>true</static>
+      <pose>-126.0840 51.3737 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_131">
+      <static>true</static>
+      <pose>-129.5346 47.7980 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_132">
+      <static>true</static>
+      <pose>-133.0034 44.2035 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_133">
+      <static>true</static>
+      <pose>-136.3882 40.5760 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_134">
+      <static>true</static>
+      <pose>-139.6227 36.8631 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_135">
+      <static>true</static>
+      <pose>-142.6250 33.0172 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_136">
+      <static>true</static>
+      <pose>-145.2835 28.9966 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_137">
+      <static>true</static>
+      <pose>-147.4471 24.7683 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_138">
+      <static>true</static>
+      <pose>-148.9573 20.3550 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_139">
+      <static>true</static>
+      <pose>-149.6180 15.8422 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_140">
+      <static>true</static>
+      <pose>-149.4309 11.2950 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_141">
+      <static>true</static>
+      <pose>-148.5379 6.7164 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_142">
+      <static>true</static>
+      <pose>-147.1138 2.1686 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_143">
+      <static>true</static>
+      <pose>-145.2902 -2.3081 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_144">
+      <static>true</static>
+      <pose>-143.1662 -6.6619 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_145">
+      <static>true</static>
+      <pose>-140.7974 -10.9505 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_146">
+      <static>true</static>
+      <pose>-138.2402 -15.1550 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_147">
+      <static>true</static>
+      <pose>-135.5302 -19.2808 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_148">
+      <static>true</static>
+      <pose>-132.6945 -23.3330 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_149">
+      <static>true</static>
+      <pose>-129.7604 -27.3105 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_150">
+      <static>true</static>
+      <pose>-126.7331 -31.2354 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_151">
+      <static>true</static>
+      <pose>-123.6292 -35.1099 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_152">
+      <static>true</static>
+      <pose>-120.4635 -38.9459 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_153">
+      <static>true</static>
+      <pose>-117.2500 -42.7408 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_154">
+      <static>true</static>
+      <pose>-113.9795 -46.4714 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_155">
+      <static>true</static>
+      <pose>-110.6328 -50.1265 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_156">
+      <static>true</static>
+      <pose>-107.1939 -53.6797 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_157">
+      <static>true</static>
+      <pose>-103.6480 -57.0917 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_158">
+      <static>true</static>
+      <pose>-99.9607 -60.3303 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_159">
+      <static>true</static>
+      <pose>-96.1067 -63.3042 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_160">
+      <static>true</static>
+      <pose>-92.0617 -65.8854 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_161">
+      <static>true</static>
+      <pose>-87.8243 -67.8327 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_162">
+      <static>true</static>
+      <pose>-83.4694 -68.7834 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_163">
+      <static>true</static>
+      <pose>-79.3360 -68.2784 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_164">
+      <static>true</static>
+      <pose>-76.0810 -66.4398 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_165">
+      <static>true</static>
+      <pose>-73.0632 -63.3797 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_166">
+      <static>true</static>
+      <pose>-70.4318 -59.5646 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_167">
+      <static>true</static>
+      <pose>-68.0818 -55.3516 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_168">
+      <static>true</static>
+      <pose>-65.9007 -50.9570 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_169">
+      <static>true</static>
+      <pose>-63.7788 -46.4728 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_170">
+      <static>true</static>
+      <pose>-61.6269 -41.9675 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_171">
+      <static>true</static>
+      <pose>-59.3848 -37.5502 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_172">
+      <static>true</static>
+      <pose>-56.9603 -33.2827 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_173">
+      <static>true</static>
+      <pose>-54.2512 -29.2879 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_174">
+      <static>true</static>
+      <pose>-51.1247 -25.7141 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_175">
+      <static>true</static>
+      <pose>-47.5130 -22.8902 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_176">
+      <static>true</static>
+      <pose>-43.4100 -20.6412 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_177">
+      <static>true</static>
+      <pose>-39.0168 -18.8046 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_178">
+      <static>true</static>
+      <pose>-34.4033 -17.2206 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_179">
+      <static>true</static>
+      <pose>-29.6793 -15.8070 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_180">
+      <static>true</static>
+      <pose>-24.8955 -14.4791 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_181">
+      <static>true</static>
+      <pose>-20.0767 -13.1518 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_182">
+      <static>true</static>
+      <pose>-15.3137 -11.7490 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_183">
+      <static>true</static>
+      <pose>-10.6694 -10.1627 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_184">
+      <static>true</static>
+      <pose>-6.2691 -8.2342 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_185">
+      <static>true</static>
+      <pose>-2.3509 -5.7224 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_186">
+      <static>true</static>
+      <pose>0.4213 -2.6057 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_yellow.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_187">
+      <static>true</static>
+      <pose>-1.4645 0.3245 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_big.dae</uri>
+              <scale>1.090677 1.090677 0.961073</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_188">
+      <static>true</static>
+      <pose>1.4645 -0.3245 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_big.dae</uri>
+              <scale>1.090677 1.090677 0.961073</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_189">
+      <static>true</static>
+      <pose>-1.1996 5.0390 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_big.dae</uri>
+              <scale>1.090677 1.090677 0.961073</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_190">
+      <static>true</static>
+      <pose>1.7962 4.8799 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone_big.dae</uri>
+              <scale>1.090677 1.090677 0.961073</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_191">
+      <static>true</static>
+      <pose>-1.7647 2.5973 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_192">
+      <static>true</static>
+      <pose>2.0299 2.3957 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/meshes/cone.dae</uri>
+              <scale>1.011557 1.011557 1.071166</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

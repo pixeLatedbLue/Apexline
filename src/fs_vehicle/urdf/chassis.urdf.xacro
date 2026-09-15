@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<robot name="chassis" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="chassis"
+               params="base_frame:=base_link wheel_radius:=0.2286 mass:=140 use_cad_body:=true">
+
+    <xacro:property name="m" value="${mass}"/>
+
+    <!-- CAD body placement in the chassis frame (mm CAD scaled to m).
+         Adjust these if the body looks offset or rotated when it spawns; the
+         chassis frame sits at axle height, x forward, y left, z up. -->
+    <xacro:property name="body_xyz" value="0 0 0"/>
+    <xacro:property name="body_rpy" value="0 0 3.14159265"/>
+
+    <!-- Base footprint — zero-mass reference frame at ground level -->
+    <link name="${base_frame}"/>
+
+    <joint name="chassis_joint" type="fixed">
+      <parent link="${base_frame}"/>
+      <child link="chassis"/>
+      <!-- Raise chassis by one wheel radius so wheels touch ground -->
+      <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="chassis">
+      <!-- Visual: ITR27 CAD body when use_cad_body is true, else the legacy mesh -->
+      <xacro:if value="${use_cad_body}">
+        <visual>
+          <origin xyz="${body_xyz}" rpy="${body_rpy}"/>
+          <geometry>
+            <mesh filename="file://$(find fs_vehicle)/meshes/car/chassis_body.stl"
+                  scale="0.001 0.001 0.001"/>
+          </geometry>
+        </visual>
+      </xacro:if>
+      <xacro:unless value="${use_cad_body}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="file://$(find fs_vehicle)/meshes/lando.dae"/>
+          </geometry>
+        </visual>
+      </xacro:unless>
+
+      <inertial>
+        <!-- FS car mass; inertia scales with mass for a fixed body geometry -->
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${m}"/>
+        <inertia ixx="${16.3 * m / 140.0}" ixy="0" ixz="0"
+                 iyy="${33.6 * m / 140.0}" iyz="0"
+                 izz="${47.9 * m / 140.0}"/>
+      </inertial>
+      <collision>
+        <!-- Simplified box collision — much faster than mesh collision -->
+        <origin xyz="0 0 0.1" rpy="0 0 0"/>
+        <geometry>
+          <box size="3.0 1.4 0.5"/>
+        </geometry>
+      </collision>
+    </link>
+
+  </xacro:macro>
+</robot>

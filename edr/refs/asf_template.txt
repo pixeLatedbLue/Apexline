@@ -1,0 +1,696 @@
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                         EVENT    Formula Bharat     CONTACT             CONTACT
+                    NAME                                  2027               NAME                EMAIL
+
+
+
+
+                                                         Instructions
+Requirements (delete this section after you have read and understood it):
+    1.​ General Information: Kindly fill ‘Comment(Team)’ as per your design with YES/NO and explaining
+        Concept/Design/Implementation wherever asked.
+    2.​ CAD Rendering: This section is for all the renders, to give visual insights of your
+        design/placement/Integration (Mechanical). Render should be clear, having labels at points towards the
+        subject. Requirements are clearly called out. If the team fails to provide all information, ASF for this particular
+        section fails by default. You can also provide real-time photos.
+    3.​ Refer to ‘Refer to FSG ASF Guidelines’ for more information.
+    4.​ Use Rexroth Scheme Editor for ASB Hydraulic/Pneumatic System Overview
+    5.​ Deleting any row/column is prohibited. Please leave the space blanked if not cleared. Reach out to Formula
+        Bharat officials if you have any query.
+    6.​ Links to video or audio data are prohibited.
+    7.​ If you did not fill out the tables or if you change the format of the ASF Template, you will fail by default.
+    8.​ Every single part/heading of the ASF Template must be filled with content. If the team fails to provide all
+        information, ASF for this particular section fails by default.
+    9.​ The table of contents must be hyperlinked.
+    10.​Kindly update changelog for revised document. If the team fails to provide a changelog, ASF for this particular
+        section fails by default.
+    11.​The update content should be in:
+             ●​ BLACK FONT COLOUR for Version 1 (#000000)
+             ●​ RED FONT COLOUR for Version 2 (#ff0000)
+             ●​ BLUE FONT COLOUR for Version 3 (#0000ff)
+             ●​ GREEN FONT COLOUR for Version 4 (#00b058)
+    12.​If you are unsure with respect to feedback from the reviewer, do not hesitate to write an email to
+        rules@curiosumtech.in
+    13.​About Font Style, Font Style
+    1.​ All Font Style in Tahoma
+    2.​ Title: Content, Abbreviations and Changelog Should be of font size 16
+    3.​ Content under title Content, Abbreviations and Changelog should of font size 10 normal font (Not bold)
+    4.​ Heading 1: Font Size 18
+    5.​ Heading 2: Font Size 14
+    6.​ Heading 3: Font Size 12
+    7.​ Context under Heading 2 Font Size 12 (Only Yes/No should be bold, Explanation should be normal text with
+        12 font size)
+Following these guidelines will guarantee a swift review process.
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​    ​       Released: V1.0 15-09-2026 A.M. ​ ​   ​     ​        ​          1/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                             EVENT    Formula Bharat     CONTACT           CONTACT
+                    NAME                                      2027               NAME              EMAIL
+
+
+
+Contents
+   Section           Particular
+   1                 General Information & AS Overview
+   2                 FB2027 Autonomous System Rule Compliance
+   3                 ASB Mechanical Assembly Drawings
+   4                 ASB Hydraulic / Pneumatic System Overview
+   5                 ASB High-Level Block Diagram
+   6                 ASB Initial Checkup Flowchart
+   7                 ASB Continuous Monitoring Flowchart
+   8                 LV Brake & Steering Actuator Supply Schematic
+   9                 Document Control & Submission Checklist
+   10                Changelog
+
+
+General Submission Rules
+●​ The ASF is a [DC ONLY] submission under the FB2027 Rules.
+●​ The team must document the entire AS, including ASB, as required by T14.11.1.
+●​ The ASF is required at Autonomous System Inspection (IN6.1.1).
+●​ Where this template asks for technical information, the team remains responsible for demonstrating compliance
+   with the applicable FB2027 rules.
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​       ​        Released: V1.0 15-09-2026 A.M. ​ ​   ​   ​        ​    2/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                       EVENT    Formula Bharat     CONTACT            CONTACT
+                    NAME                                2027               NAME               EMAIL
+
+
+
+1. GENERAL INFORMATION & AS OVERVIEW
+1.1 Team and Vehicle Information
+
+                      Attribute                                              Comment (Team)
+ Car Number
+ Team Name
+ University
+ Autonomous System Responsible
+ (ASR)
+ Main Team Contact
+ Contact Email
+ ASF Version
+
+
+
+1.2 AS Architecture – Short Description
+Comment (Team): YES / NO​
+Provide a concise description of the complete AS architecture, including major autonomous-system functions and their
+interfaces.
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+1.3 ASB Architecture – Short Description
+Comment (Team): YES / NO​
+Provide a concise description of the ASB architecture, including the EBS, brake-energy path, supervision concept and
+relevant redundancy.
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+1.4 Manual / Autonomous Interface
+Comment (Team): YES / NO​
+Describe how manual and autonomous operation interface with steering and braking, including relevant
+ASMS/SDC/ASB conditions.
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+Curiosum Tech Private Limited​   ​   ​    ​     Released: V1.0 15-09-2026 A.M. ​ ​   ​    ​        ​        3/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                            EVENT    Formula Bharat     CONTACT           CONTACT
+                    NAME                                     2027               NAME              EMAIL
+
+
+
+1.5 AS Status / Mission Interfaces
+Comment (Team): YES / NO​
+Provide the team-specific implementation references for AS status indication, AS Emergency indication and
+Autonomous Mission Indicator (AMI), where applicable.
+
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+1.6 AS Terminology / Abbreviations
+
+   Abbreviation                                                           Meaning
+ AS                          Autonomous System
+ ASB                         Autonomous System Brake
+ ASMS                        Autonomous System Master Switch
+ EBS                         Emergency Brake System
+ ECU                         Electronic Control Unit
+ RES                         Remote Emergency System
+ SCS                         System Critical Signal
+ SDC                         Shutdown Circuit
+ LVMS                        Low Voltage Master Switch
+ PCB                         Printed Circuit Board
+
+
+
+
+Curiosum Tech Private Limited​   ​    ​      ​       Released: V1.0 15-09-2026 A.M. ​ ​   ​   ​        ​    4/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                        EVENT    Formula Bharat     CONTACT           CONTACT
+                    NAME                                 2027               NAME              EMAIL
+
+
+
+2. FB2027 AUTONOMOUS SYSTEM RULE COMPLIANCE
+Purpose: Consolidate the team's explanation of compliance with T14 and T15. Detailed implementation must be
+shown in the appropriate drawings and flowcharts.
+Team response format: Use YES / NO with a concise explanation and a reference to the relevant ASF page/figure.
+
+                                                                                                        Reference /
+                 Item / Rule                                   Comment (Team)
+                                                                                                           Page
+ T14.1.1 – Full AS implemented for       YES / NO​
+ autonomous mode.                        Explanation:
+ T14.2 – Data logger interface and
+                                         YES / NO​
+ vehicle-individual ASB monitoring
+                                         Explanation:
+ signal set, as applicable.
+ T14.3 – RES integration and             YES / NO​
+ required functions.                     Explanation:
+ T14.4 – Conditions under which the      YES / NO​
+ AS may close the SDC.                   Explanation:
+ T14.5 – ASMS requirements and
+                                         YES / NO​
+ switching of steering/brake actuator
+                                         Explanation:
+ power.
+ T14.6 – Steering actuation and          YES / NO​
+ manual steering capability.             Explanation:
+ T14.7 – Actuator decoupling / sensor
+                                         YES / NO​
+ repositioning mechanisms, where
+                                         Explanation:
+ applicable.
+ T14.8 – AS status and EBS               YES / NO​
+ activation/deactivation conditions.     Explanation:
+ T14.9 – ASSI status indication and      YES / NO​
+ AS Emergency indication.                Explanation:
+ T14.10 – Autonomous missions and        YES / NO​
+ AMI.                                    Explanation:
+ T14.11.1 – ASF documents the            YES / NO​
+ complete AS, including ASB.             Explanation:
+ T15.1.1–T15.1.6 – ASB construction,
+ manual braking, master-cylinder         YES / NO​
+ arrangement and brake-system            Explanation:
+ interfaces.
+ T15.1.7–T15.1.8 – Two ASB
+                                         YES / NO​
+ deactivation points and specified
+                                         Explanation:
+ characteristics.
+ T15.2.1–T15.2.2 – EBS passive
+                                         YES / NO​
+ mechanical-energy-storage concept
+                                         Explanation:
+ and required supply sources.
+ T15.3.1–T15.3.3 – Initial check,        YES / NO​
+ continuous monitoring and               Explanation:
+
+Curiosum Tech Private Limited​   ​   ​   ​       Released: V1.0 15-09-2026 A.M. ​ ​   ​   ​        ​         5/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                             EVENT    Formula Bharat     CONTACT             CONTACT
+                    NAME                                      2027               NAME                EMAIL
+
+
+
+
+                                                                                                               Reference /
+                 Item / Rule                                        Comment (Team)
+                                                                                                                  Page
+ single-PCB functional-safety
+ requirement.
+ T15.3.4–T15.3.6 – Automatic
+                                              YES / NO​
+ transition to safe state and
+                                              Explanation:
+ autonomous brake maneuver.
+ T15.4.1–T15.4.4 – EBS reaction
+ time, braking performance,                   YES / NO​
+ single-failure performance and               Explanation:
+ stability.
+
+
+
+2.1 Rule-to-Document Cross Reference
+
+      Rule                           ASF Section / Figure Reference                        Team Explanation / Evidence
+ T14.2
+ T14.3
+ T14.4
+ T14.5
+ T14.6
+ T14.7
+ T14.8
+ T14.9
+ T14.10
+ T14.11.1
+ T15.1
+ T15.2
+ T15.3
+ T15.4
+
+
+
+
+Curiosum Tech Private Limited​   ​      ​      ​      Released: V1.0 15-09-2026 A.M. ​ ​   ​     ​        ​         6/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                         EVENT    Formula Bharat     CONTACT           CONTACT
+                    NAME                                  2027               NAME              EMAIL
+
+
+
+3. ASB MECHANICAL ASSEMBLY DRAWINGS
+Purpose: Provide mechanical information sufficient to understand ASB assemblies, critical load paths and relevant
+mechanical failure points.
+3.1 Documentation Requirements
+●​ 3.1.1 Show all ASB-relevant assemblies.
+●​ 3.1.2 Show self-built parts appearing in the Hydraulic / Pneumatic System Overview.
+●​ 3.1.3 Use views/perspectives sufficient to understand functionality and critical load paths.
+●​ 3.1.4 Place multiple views of the same assembly on the same page where practical.
+●​ 3.1.5 Uniquely name relevant parts by function and use consistent names across ASF documents.
+●​ 3.1.6 Provide single-part renderings where necessary for clear understanding.
+●​ 3.1.7 Provide cut/transparent views for enclosed assemblies where necessary.
+●​ 3.1.8 Use one assembly / standalone part per page; sub-assemblies or parts may use additional pages.
+●​ 3.1.9 Show and consistently name sensors measuring mechanical properties such as position or force, where
+   applicable.
+●​ 3.1.10 If a pre-loaded mechanical system is used, show how it is secured for manual driving.
+●​ 3.1.11 Annotate sealing materials for seals that may contact brake fluid, where applicable.
+3.2 Team Submission Index
+
+           Drawing / Assembly                              Comment (Team)                                Link
+                                          YES / NO​
+ ASB mechanical assemblies
+                                          Explanation:
+                                          YES / NO​
+ Self-built hydraulic / pneumatic parts
+                                          Explanation:
+                                          YES / NO​
+ Mechanical sensors / transducers
+                                          Explanation:
+ Pre-loaded mechanical system (if         YES / NO​
+ applicable)                              Explanation:
+                                          YES / NO​
+ Other ASB-relevant assembly
+                                          Explanation:
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​    ​       Released: V1.0 15-09-2026 A.M. ​ ​   ​   ​        ​           7/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                               EVENT    Formula Bharat     CONTACT             CONTACT
+                    NAME                                        2027               NAME                EMAIL
+
+
+
+
+4. ASB HYDRAULIC / PNEUMATIC SYSTEM OVERVIEW
+Purpose: Show the complete hydraulic and/or pneumatic ASB energy path, relevant components, redundancy and
+monitoring interfaces.
+4.1 Documentation Requirements
+●​ 4.1.1 Show all hydraulic/pneumatic components, sensors and couplings; redundant circuits must be
+   distinguishable.
+●​ 4.1.2 Show the complete energy flow from storage to the vehicle brake calipers.
+●​ 4.1.3 Mark quick connectors that allow partly sealed disconnection, where applicable.
+●​ 4.1.4 Give each component a unique functional name and consistent identifier; redundant components should be
+   distinguishable.
+●​ 4.1.5 For bought components, provide the relevant part type, manufacturer, part number and maximum
+   pressure.
+●​ 4.1.6 Label team-designed/custom items and cross-reference them to the mechanical drawings.
+●​ 4.1.7 Annotate pressure levels in the diagram.
+●​ 4.1.8 Where a valve has multiple coils, identify the coils separately for wiring identification.
+●​ 4.1.9 Use hydraulic/pneumatic symbols consistent with DIN ISO 1219.
+●​ 4.1.10 If a pure mechanical system stores energy for emergency braking, include at least the vehicle brake
+   circuit.
+4.2 Component Information
+
+   Component /                   Functional
+                                                    Part Type            Manufacturer        Part Number         Max. Pressure
+       ID                          Name
+
+
+
+
+4.3 Team System Diagram
+Insert / attach ASB Hydraulic / Pneumatic System Overview.
+
+                                              [Insert / paste team submission here]
+                                              [Insert / paste team submission here]
+                                              [Insert / paste team submission here]
+                                              [Insert / paste team submission here]
+                                              [Insert / paste team submission here]
+                                              [Insert / paste team submission here]
+                                              [Insert / paste team submission here]
+
+
+Curiosum Tech Private Limited​   ​      ​       ​       Released: V1.0 15-09-2026 A.M. ​ ​   ​     ​        ​           8/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                            EVENT    Formula Bharat     CONTACT              CONTACT
+                    NAME                                     2027               NAME                 EMAIL
+
+
+
+5. ASB HIGH-LEVEL BLOCK DIAGRAM
+Purpose: Provide one high-level view from autonomous-system supervision through the ASB/EBS to the vehicle brakes
+and show relevant interfaces.
+5.1 Documentation Requirements
+●​   5.1.1 Include the whole ASB, including the EBS and its redundancy.
+●​   5.1.2 Show all ECUs involved in ASB function or supervision, including watchdogs where applicable.
+●​   5.1.3 Show non-ASB ECUs that are involved in ASB functionality.
+●​   5.1.5 Show the RES interface relevant to ASB/SDC operation.
+
+●​   5.1.5 Show the energy flow from the energy source to the vehicle brakes.
+●​   5.1.6 Show connections between electrical, mechanical and hydraulic/pneumatic systems.
+●​   5.1.7 Show all EBS-relevant actuators and use names consistent with the Hydraulic / Pneumatic System
+     Overview.
+●​   5.1.8 Show ASB-relevant sensors and relevant signal-processing units between sensor and supervisor.
+●​   5.1.9 Include the vehicle SDC.
+●​   5.1.10 Show positive and GND supply of EBS actuators.
+●​   5.1.11 Identify the relay used for EBS activation over the SDC with manufacturer and part number.
+
+
+5.2 Team Block Diagram
+Insert / attach ASB High Level Block Diagram.
+
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+
+
+5.3 Cross-Reference
+
+                    Element                       Team Name / Identifier                  Reference in Other ASF Section
+ ASB Supervisor / ECU
+ EBS Actuator
+ ASB Sensor
+ EBS Activation Relay
+ SDC
+ Brake Energy Storage
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​       ​       Released: V1.0 15-09-2026 A.M. ​ ​   ​      ​        ​       9/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                            EVENT    Formula Bharat     CONTACT              CONTACT
+                    NAME                                     2027               NAME                 EMAIL
+
+
+
+6. ASB INITIAL CHECKUP FLOWCHART
+Purpose: Document the initial ASB check required before the system reaches the relevant ready state.
+6.1 Documentation Requirements
+●​ 6.1.1 Provide a flowchart covering the ASB initial check.
+●​ 6.1.2 Show actions from ASMS activation through the AS Ready state, as applicable to the team's
+   implementation.
+●​ 6.1.3 For decisions based on sensor data, identify the sensor and comparison value with units. 'bar' may be used
+   instead of 'Pa'.
+●​ 6.1.4 Clearly identify states, decisions and transitions.
+●​ 6.1.5 Show the checks necessary to demonstrate ASB operation, brake-pressure build-up and relevant
+   supervision/redundancy checks.
+
+
+6.2 Team Initial Check Flowchart
+Insert / attach ASB Initial Checkup Flowchart.
+
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+
+
+6.3 Initial Check Information
+
+             Check / Decision                        Comment (Team)                           Reference / Threshold
+                                             YES / NO​
+ ASB operation
+                                             Explanation:
+                                             YES / NO​
+ Brake pressure build-up
+                                             Explanation:
+                                             YES / NO​
+ Redundancy / independent check
+                                             Explanation:
+                                             YES / NO​
+ Sensor plausibility
+                                             Explanation:
+                                             YES / NO​
+ Watchdog / supervision
+                                             Explanation:
+                                             YES / NO​
+ Failure reaction before AS Ready
+                                             Explanation:
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​       ​       Released: V1.0 15-09-2026 A.M. ​ ​   ​      ​        ​      10/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                           EVENT    Formula Bharat      CONTACT                CONTACT
+                    NAME                                    2027                NAME                   EMAIL
+
+
+
+7. ASB CONTINUOUS MONITORING FLOWCHART
+Purpose: Show how the ASB and relevant System Critical Signals are continuously monitored after the initial check
+and how failures lead to the required safe-state behavior.
+7.1 Documentation Requirements
+●​   7.1.1 Provide a continuous monitoring flowchart.
+●​   7.1.2 Show monitoring of the ASB and its SCS after the initial check.
+●​   7.1.3 Identify monitored conditions, decisions and corresponding failure reactions.
+●​   7.1.4 Identify monitoring thresholds/conditions used by the team; use units where applicable.
+●​   7.1.5 Keep monitored component/signal names consistent across ASF documents.
+●​   7.1.6 Show the system transition to the safe state when the conditions in T15.3.4 occur.
+
+
+7.2 Rule-Specific Safety Information
+
+                Requirement                         Comment (Team)                              Reference / Parameter
+ T15.3.2 – ASB and SCS continuously         YES / NO​
+ monitored                                  Explanation:
+ T15.3.4 – automatic transition to          YES / NO​
+ safe state                                 Explanation:
+ T15.3.5 – standstill, brakes engaged,      YES / NO​
+ SDC open                                   Explanation:
+ T15.3.6 – autonomous brake                 YES / NO​
+ maneuver                                   Explanation:
+                                            YES / NO​
+ T15.4.1 – reaction time ≤ 200 ms
+                                            Explanation:
+ T15.4.2 – average deceleration > 10        YES / NO​
+ m/s² on dry track                          Explanation:
+ T15.4.3 – single-failure performance       YES / NO​
+ ≥ half of T15.4.2                          Explanation:
+ T15.4.4 – stable driving condition         YES / NO​
+ during deceleration                        Explanation:
+
+
+
+7.3 Monitoring Matrix
+
+     Monitored Signal /
+                                     Threshold / Condition                   Failure Reaction            ASF Reference
+         Function
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​      ​       Released: V1.0 15-09-2026 A.M. ​ ​     ​       ​        ​       11/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                            EVENT    Formula Bharat      CONTACT             CONTACT
+                    NAME                                     2027                NAME                EMAIL
+
+
+
+
+     Monitored Signal /
+                                     Threshold / Condition                    Failure Reaction         ASF Reference
+         Function
+
+
+
+
+7.4 Team Monitoring Flowchart
+Insert / attach ASB Continuous Monitoring Flowchart.
+
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+                                         [Insert / paste team submission link here]
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​       ​       Released: V1.0 15-09-2026 A.M. ​ ​     ​    ​        ​       12/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                         EVENT    Formula Bharat     CONTACT              CONTACT
+                    NAME                                  2027               NAME                 EMAIL
+
+
+
+8. LV BRAKE & STEERING ACTUATOR SUPPLY SCHEMATIC
+Purpose: Show the low-voltage supply architecture relevant to autonomous-system ECUs and steering/brake
+actuators, including LVMS and ASMS switching.
+8.1 Documentation Requirements
+●​ 8.1.1 Show the LV power source.
+●​ 8.1.2 The LV battery may be abstracted.
+●​ 8.1.3 Show the LVMS and ASMS.
+●​ 8.1.4 Show the supply of AS ECUs at a high level.
+●​ 8.1.5 Show the supply of the steering actuator and all electrical brake actuators.
+●​ 8.1.6 The EBS supply may be abstracted where appropriate.
+●​ 8.1.7 Show the RES bypass relay.
+●​ 8.1.8 Provide manufacturer, part number and applicable contact-certification information for the RES bypass
+   relay.
+●​ 8.1.9 If an ASMS relay is used, show it.
+
+
+8.2 RES Bypass Relay Information
+
+                                 Attribute                                             Comment (Team)
+ Manufacturer
+ Part Number
+ Safety/contact certification
+ Forcibly guided / mirrored contact proof
+ Reference in schematic
+
+
+
+8.3 Team Supply Schematic
+Insert / attach the complete LV Brake & Steering Actuator Supply Schematic here.
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+
+
+
+Curiosum Tech Private Limited​   ​      ​    ​    Released: V1.0 15-09-2026 A.M. ​ ​    ​     ​        ​    13/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                       EVENT    Formula Bharat     CONTACT             CONTACT
+                    NAME                                2027               NAME                EMAIL
+
+
+
+9. DOCUMENT CONTROL & SUBMISSION CHECKLIST
+9.1 Team Final Submission Checklist
+
+                      Check                    Team Confirmation                         Reference / Comment
+ All sections completed                                YES / NO
+ All applicable diagrams/drawings
+                                                       YES / NO
+ included
+ Component names consistent                            YES / NO
+ Rule compliance references
+                                                       YES / NO
+ completed
+ Initial check flowchart completed                     YES / NO
+ Continuous monitoring flowchart
+                                                       YES / NO
+ completed
+ ASB deactivation points documented                    YES / NO
+ EBS architecture and supply
+                                                       YES / NO
+ documented
+ ASB performance requirements
+                                                       YES / NO
+ addressed
+ Changelog updated                                     YES / NO
+ Final version number updated                          YES / NO
+
+
+
+9.2 Review / Clarification
+If the team is unsure whether a particular implementation or document satisfies a requirement, the team should seek
+clarification from Formula Bharat officials before submission. The ASF template does not replace the FB2027 Rules
+Booklet.
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​   ​      Released: V1.0 15-09-2026 A.M. ​ ​   ​     ​        ​      14/15
+AUTONOMOUS SAFETY FORM​                     ​
+Version: 1 (To be updated by team based on versions while submitting)
+
+ CAR #              TEAM                       EVENT       Formula Bharat     CONTACT           CONTACT
+                    NAME                                   2027               NAME              EMAIL
+
+
+
+10. CHANGELOG
+Update this changelog whenever the team's ASF is revised. The Formula Bharat template version and the team's
+submission version should remain distinguishable.
+
+              Section                    Version                               Change                     Date
+
+
+
+
+Document Source & Status
+This document is an ASF template candidate prepared from the FB2027 Rules V1.2 and the supplied FSG26 ASF
+documents.
+
+
+
+
+Curiosum Tech Private Limited​   ​   ​   ​         Released: V1.0 15-09-2026 A.M. ​ ​   ​   ​        ​           15/15
+

@@ -1,0 +1,101 @@
+### RViz layout for recording a demo of the autonomy stack.
+### Same displays as autonomy.rviz, but framed for video:
+###   - the orbit camera TRACKS base_link, so it follows the car round the lap
+###   - closer, lower camera so the cones and the planned line read clearly
+###   - side docks hidden so the 3D view fills the window
+### Use:  ros2 launch fsd_bringup sim_autonomy.launch.py rviz_config:=demo
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Global Options:
+    Fixed Frame: odom
+    Frame Rate: 30
+    Background Color: 20; 22; 26
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 5
+      Plane Cell Count: 60
+      Color: 60; 64; 70
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+      Show Names: false
+      Marker Scale: 1
+    - Class: rviz_default_plugins/RobotModel
+      Name: Car
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Cones
+      Enabled: true
+      Topic:
+        Value: /viz/cones
+        Depth: 5
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Marker
+      Name: HUD
+      Enabled: true
+      Topic:
+        Value: /viz/hud
+        Depth: 5
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Planned Path
+      Enabled: true
+      Topic:
+        Value: /planning/path
+        Depth: 5
+        Reliability Policy: Reliable
+      Color: 0; 255; 128
+      Line Style: Billboards
+      Line Width: 0.25
+    - Class: rviz_default_plugins/PointCloud2
+      Name: LiDAR
+      Enabled: false
+      Topic:
+        Value: /lidar/points
+        Depth: 5
+        Reliability Policy: Best Effort
+      Size (m): 0.05
+      Style: Points
+    - Class: rviz_default_plugins/Image
+      Name: Camera
+      Enabled: true
+      Topic:
+        Value: /camera/image_raw
+        Depth: 5
+        Reliability Policy: Best Effort
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      # follow the car: the orbit centre rides with base_link
+      Target Frame: base_link
+      Distance: 26
+      Pitch: 0.62
+      Yaw: 3.14
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+Window Geometry:
+  Height: 1700
+  Width: 2600
+  Hide Left Dock: true
+  Hide Right Dock: true
+  Camera:
+    collapsed: false
+  Displays:
+    collapsed: true
+  Views:
+    collapsed: true

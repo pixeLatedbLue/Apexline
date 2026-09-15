@@ -1,0 +1,48 @@
+{
+  "bridge_file": "/home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/worlds/generated/map_layout_generated_11_bridge.yaml",
+  "bridge_sensors_file": "/home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/worlds/generated/map_layout_generated_11_bridge_sensors.yaml",
+  "cone_file": "/home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/worlds/generated/map_layout_generated_11_cones.yaml",
+  "cone_noise": "low",
+  "delete_on_stop": true,
+  "generated_at_utc": "2026-08-30T22:55:44.013110+00:00",
+  "included_elements": [
+    "straight",
+    "constant_radius_corner",
+    "variable_radius_curve"
+  ],
+  "meta_file": "/home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/worlds/generated/map_layout_generated_11_meta.yaml",
+  "model_name": "fs_car",
+  "render_mode": "high",
+  "seed": 7,
+  "start_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "yaw": 1.8642,
+    "z": 0.5
+  },
+  "target_length_m": 450.0,
+  "track_length_m": 449.94,
+  "track_type": "trackdrive",
+  "validation": {
+    "checks": {
+      "closed_loop_ok": true,
+      "overlaps_ok": true,
+      "radius_ok": true,
+      "self_intersection_ok": true,
+      "spacing_rule_ok": true,
+      "width_ok": true
+    },
+    "metrics": {
+      "cone_count": 191,
+      "max_width_m": 3.0,
+      "min_turn_radius_m": 4.879,
+      "min_width_m": 3.0,
+      "track_length_m": 449.94
+    },
+    "valid": true
+  },
+  "version": 11,
+  "weather": "dry",
+  "world_file": "/home/navalag123/Desktop/TOR27_dv/src/simulator/fs_track/worlds/generated/map_layout_generated_11.world",
+  "world_name": "fs_world_11"
+}

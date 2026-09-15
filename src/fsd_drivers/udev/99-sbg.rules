@@ -1,0 +1,10 @@
+# Stable device name for the SBG Ellipse-N so it does not move between
+# /dev/ttyUSB0, ttyUSB1, ... across boots.
+#
+# 1. Find the adapter's ids:   udevadm info -a -n /dev/ttyUSB0 | grep -E 'idVendor|idProduct|serial'
+# 2. Fill idVendor/idProduct (and optionally serial) below.
+# 3. Install:   sudo cp 99-sbg.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+# 4. Point fsd_drivers/config/sbg_ellipse_n.yaml at portName: "/dev/sbg".
+#
+# TODO: set the real idVendor / idProduct for your unit (FTDI is common: 0403).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="sbg", MODE="0666"

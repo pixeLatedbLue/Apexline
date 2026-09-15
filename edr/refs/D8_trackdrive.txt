@@ -1,0 +1,23 @@
+D8.1.1​          The Trackdrive layout is a closed loop circuit built to the following guidelines:
+          ●​   Straights: No longer than 80m
+          ●​   Miscellaneous: Chicanes, multiple turns, decreasing radius turns, hairpin turns, etc.
+          ●​   The minimum track width is 3m
+          ●​   The minimum required turning diameter according to D1.1.10 is 9 m
+D8.1.2​          The length of one lap is approximately 200 m to 500 m.
+D8.2​            Trackdrive Running Order
+D8.2.1​          The running order will be defined by the officials.
+D8.2.2 ​         The running order will be published as announced on the competition website.
+D8.2.3 ​         The procedure for handling the running order will be defined on the competition website.
+D8.3​            Trackdrive Procedure
+D8.3.1​          A run consists of ten laps
+D8.3.2 ​         The vehicle is staged such that the front wheels are 6m in front of the starting line on the
+         track.
+D8.3.3 ​         After ten laps, the foremost part of the vehicle must come to a full stop within 30m behind
+         the finish line, all four wheels must remain within the track boundaries and the vehicle must
+         enter the finish-state described in T14.8.
+D8.3.4 ​         There will be no last lap signal i.e. the vehicle should count laps itself.
+D8.3.5​          Each lap of Trackdrive is individually timed. The corrected elapsed time is determined by
+         adding any penalty times.
+D9​              DYNAMIC EVENTS SCORING
+D9.1​            Default Scoring
+D9.1.1​          Points are given based on the following formula:

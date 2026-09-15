@@ -1,0 +1,35 @@
+# SBG Ellipse-N (INS/GNSS) driver config for the sbg_ros2 'sbg_device' node.
+#
+# Starting point only. Verify the field names/values against the example that
+# ships with YOUR sbg_driver version (sbg_driver/config/ellipse_E.yaml /
+# ellipse_N.yaml) - SBG's parameter schema changes between releases.
+#
+# With output.ros_standard: true the driver publishes standard messages:
+#   /imu/data         (sensor_msgs/Imu)        <- the EKF fuses this
+#   /imu/nav_sat_fix  (sensor_msgs/NavSatFix)  <- GPS, once a GNSS antenna is fitted
+#   /imu/velocity, /imu/temp, ...
+
+sbg_device:
+  ros__parameters:
+    confWithRos: true
+
+    portName: "/dev/ttyUSB0"      # TODO: set to the Jetson's SBG serial port
+    baudRate: 921600
+
+    driver:
+      frequency: 400
+
+    output:
+      ros_standard: true          # publish sensor_msgs/Imu, NavSatFix, etc.
+      use_enu: true               # ENU (REP-103) - matches robot_localization
+      frame_id: "imu_link"
+      time_reference: "ros"
+      # SBG log output modes (0 = off; other values = output rate divisor).
+      # Verify these against your sbg_driver version's example config.
+      log_status: 1
+      log_imu_data: 8
+      log_ekf_euler: 8
+      log_ekf_quat: 8
+      log_ekf_nav: 8
+      log_gps1_vel: 0             # enable once the GNSS antenna is connected
+      log_gps1_pos: 0             # enable once the GNSS antenna is connected

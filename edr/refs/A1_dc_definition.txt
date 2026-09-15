@@ -1,0 +1,31 @@
+A1.2.6​          Teams registered for Formula Bharat 2027 under the Electric Vehicle (EV) Category can
+         choose to take part in the Driverless Cup (DC).
+A1.2.7​          An Electric Vehicle (EV) Team that is not registered under the EV category for FB2027 can
+         still choose to participate only in the Driverless Cup (DC).
+A1.2.8​          The maximum achievable points for the DC are listed in table 3.
+A1.2.9​          The team with the most overall points will win the competition for its class or the DC,
+         respectively.
+A1.3​            Competition Information
+A1.3.1​          The competition specific rules and information are defined on the competition website.
+A1.3.2​          The official language of the competition is English.
+A1.3.3​          Every organizer of a competition based on this document bears the sole responsibility.
+                                                           CV & EV           DC
+                   Static Events:
+                   Business Plan Presentation              75 Points           -
+                   Cost & Manufacturing                    100 Points          -
+                   Engineering Design                      150 Points     150 Points
+                   Dynamic Events:
+                   Skid Pad                                75 Points           -
+                   Driverless (DV) Skidpad                    -           75 Points
+                   Acceleration                            75 Points           -
+                   Driverless (DV) Acceleration               -           75 Points
+                   Autocross                               100 Points          -
+                   Driverless (DV) Autocross                  -           100 Points
+                   Endurance                               325 Points          -
+                   Efficiency                              100 Points          -
+                   Trackdrive                                 -           200 Points
+                   Overall                                 1000 Points    600 Points
+                                   ScoreTable 3: Maximum points awarded
+A2​              VEHICLE ELIGIBILITY
+A2.1​            Student Competition
+A2.1.1​          Vehicles entered into the competition must be conceived, designed and maintained by the

@@ -1,0 +1,957 @@
+T15.1.1​         To run in autonomous mode, the vehicle must be equipped with an ASB that features an
+         EBS, see T15.2, as part of it.
+T15.1.2​         All parts of the ASB and their mountings must be located within the rollover protection
+         envelope, see T1.1.16, with the following exceptions:
+          ●​    brake system according to T6
+          ●​    deactivation point(s) according to T15.1.8
+T15.1.3​         The TS is not considered to be a brake system.
+T15.1.4​         Manual braking must always be possible. In case of manual and autonomous braking
+         simultaneously, always the highest of both pressures must be applied to the brakes.
+T15.1.5​         Master brake cylinders must not be connected in series.
+T15.1.6​         The ASB may be part of the hydraulic brake system. For all components inside the vehicles
+         brake circuit T6 is applied. On all remaining pneumatic and hydraulic components T9
+         applies.
+T15.1.7​         The ASB must be designed so that it can be easily deactivated by two deactivation points.
+T15.1.8​         Any deactivation point of the ASB must:
+          ●​ work without the aid of electrical power
+          ●​ be in proximity to each other
+          ●​ be mounted within the surface envelope, see T1.1.18
+          ●​ either be mounted in proximity to the ASMS or on the top side of the vehicle between
+             front bulkhead and front hoop close to the vehicles center line
+          ●​ be protected against unintended actuation, e.g. by being hit by a cone, while driving
+          ●​ be operable by maximum two simple push/pull and/or turning actions, the order and
+             direction of these actions must be shown next to the deactivation points.
+          ●​ be marked with “Brake release”
+          ●​ have a red handle
+T15.2​           Emergency Brake System (EBS)
+T15.2.1​         The EBS must only use passive systems with mechanical energy storage. Electrical power
+         loss at EBS must lead to a direct emergency brake maneuver with the performance specified
+         in T15.4.
+T15.2.2​         The EBS must be supplied by
+          ●​   LVMS
+          ●​   ASMS
+          ●​   the normally open contact of the relay according to T14.3.5
+          ●​   a relay which is supplied by the SDC, i.e. parallel to the AIRs, but must not be delayed.
+T15.3​           Functional Safety
+T15.3.1​         An initial check has to be performed to ensure that the ASB is able to
+          ●​    operate as specified in T15.3.2 and T15.3.4
+          ●​    build up brake pressure as expected
+T15.3.2​         After the initial check the ASB and its SCS must be continuously monitored for failures.
+T15.3.3​         The functionality required to achieve T15.3.1 and T15.3.2 must be implemented on a single
+         PCB. Sensor signals may be routed and preprocessed through additional PCBs.
+T15.3.4​         The vehicle must automatically transition to the safe state, if:
+          ●​    the functionality according to T15.2.1 cannot be ensured.
+          ●​    an (additional) single point of failure would lead to total loss of brake capability.
+T15.3.5​         The safe state is the vehicle at a standstill, brakes engaged to prevent the vehicle from
+         rolling, and an open SDC.
+T15.3.6​         To get to the safe state, the vehicle must perform an autonomous brake maneuver described
+         in section T15.4 and IN11.2.
+T15.4​           Emergency Brake System Performance
+T15.4.1​         The system reaction time, i.e. the time between opening of the SDC and the start of the
+         deceleration, must not exceed 200ms.
+T15.4.2​         The average deceleration must be greater than 10m/s2 under dry track conditions.
+T15.4.3​         In case of a single failure the ASB should be designed to achieve at least half of the
+         performance specified in T15.4.2.
+T15.4.4​         Whilst decelerating, the vehicle must remain in a stable driving condition.
+CV​ INTERNAL COMBUSTION ENGINE
+VEHICLES
+CV1​             INTERNAL COMBUSTION ENGINE POWERTRAINS
+CV1.1​           Engine Limitation
+CV1.1.1​         The engine(s) used to power the vehicle must be a piston engine(s) using a four-stroke
+         primary heat cycle with a displacement not exceeding 710 cm3 per cycle. Hybrid
+         powertrains, such as those using electric motors running off stored energy, are prohibited.
+CV1.2​           Starter
+CV1.2.1​         Each vehicle must be equipped with an on-board starter, which must be used to start the
+         vehicle.
+CV1.3​           Air Intake System
+CV1.3.1​         All parts of the engine air and fuel control systems (including the throttle and the complete
+         air intake system, including the air filter and any air boxes) must lie within the surface
+         envelope, see T1.1.18.
+CV1.3.2​         Any portion of the air intake system that is less than 350 mm above the ground must be
+         protected from impacts, see T3.14. Impact protection must follow T3.15 when having
+         bolted attachments.
+CV1.3.3​         The intake manifold must be securely connected to the engine block or cylinder head with
+         brackets and mechanical fasteners that are considered critical fasteners and must comply
+         with T10. This connection must ensure that the intake manifold including the injectors is
+         safely attached. Rubber bushings or hoses are not considered as securely attached.
+CV1.3.4​         Intake systems with significant mass or cantilever from the cylinder head must be supported
+         to prevent stress to the intake system resulting from engine movement and chassis torsion.
+CV1.4​           Throttle
+CV1.4.1​         The vehicle must be equipped with a throttle body. The throttle body may be of any size or
+         design.
+CV1.4.2​         The throttle must be actuated mechanically by a foot pedal, i.e. via a cable or a rod system
+         (see CV1.5), or by an ETC system (see CV1.6).
+CV1.4.3​         Throttle position is defined as the percentage of travel from fully closed to fully open where
+         0% is fully closed and 100% is fully open. The idle position is the average position of the
+         throttle body while the engine is idling.
+CV1.4.4​         The throttle system mechanism must be protected from debris ingress to prevent jamming.
+CV1.5​           Mechanical Throttle Actuation
+CV1.5.1​         CV1.5 only applies if no ETC system is used.
+CV1.5.2​         The throttle actuation system must use at least two return springs located at the throttle
+         body, so that the failure of any one of the two springs will not prevent the throttle returning
+         to the idle position.
+CV1.5.3​         Each return spring must be capable of returning the throttle to the idle position with the
+         other disconnected.
+CV1.5.4​         Springs in the Throttle Position Sensor (TPS) are not acceptable as return springs.
+CV1.5.5​         Throttle cables must be located at least 50 mm from any exhaust system component and out
+         of the exhaust stream.
+CV1.5.6​         Throttle cables or rods must have smooth operation and must not have the possibility of
+         binding or sticking. They must be protected from being bent or kinked by the driver’s foot
+         during operation or when entering the vehicle.
+CV1.5.7​         A positive pedal stop must be incorporated on the accelerator pedal to prevent
+         over-stressing the throttle cable or actuation system.
+CV1.6​           Electronic Throttle Control (ETC)
+CV1.6.1​         CV1.6 only applies if ETC is used.
+CV1.6.2​         The team must be able to demonstrate the functionality of all safety features and error
+         detections of the ETC system at technical inspection, see IN.
+CV1.6.3​         The ETC system must be equipped with at least the following sensors:
+          ●​ Accelerator Pedal Position Sensor (APPSs) as defined in T11.8
+          ●​ Two Throttle Position Sensor (TPSs) to measure the throttle position.
+CV1.6.4​         All ETC signals are System Critical Signals (SCSs) (see T11.9).
+CV1.6.5​         When power is removed, the electronic throttle must immediately close at least to idle
+         position ±5%. An interval of one second is allowed for the throttle to close to idle, failure to
+         achieve this within the required interval must result in immediate disabling of power to
+         ignition, fuel injectors and fuel pump. This action must remain active until the TPS signals
+         indicate the throttle has returned to idle position ±5 % for at least one second.
+CV1.6.6​         If plausibility does not occur between the values of at least two TPSs and this persists for
+         more than 100 ms, the power to the electronic throttle must be immediately shut down.
+         Plausibility is defined as a deviation of less than ten percentage points between the sensor
+         values as defined in CV1.4.3 and no detected failures as defined in T11.9.
+CV1.6.7​         The electronic throttle must use at least two sources of energy capable of returning the
+         throttle to the closed position. One of the sources may be the device that normally actuates
+         the throttle, e.g. a DC motor, but the other device(s) must be a return spring that can return
+         the throttle to the idle position in the event of a loss of actuator power.
+CV1.6.8​         Springs in the TPSs are not acceptable as return springs.
+CV1.6.9​         The power to the electronic throttle must be immediately shut down, as defined in CV1.6.6,
+         if the throttle position differs by more than 10 % from the expected target TPS position for
+         more than 500 ms.
+CV1.7​           Intake System Restrictor
+CV1.7.1​         In order to limit the power capability from the engine, a single circular restrictor must be
+         placed in the intake system and all engine airflow must pass through the restrictor. The only
+         allowed sequences of components are the following:
+           a.​ For naturally aspirated engines, the sequence must be: throttle body, restrictor, and
+               engine. (see figure 15)
+           b.​ For turbocharged or supercharged engines, the sequence must be: restrictor,
+               compressor, throttle body, engine. (see figure 16)
+CV1.7.2​         The maximum restrictor diameters which must be respected at all times during the
+         competition are:
+           a.​ Gasoline fueled vehicles - 20mm
+CV1.7.3​         The restrictor must be located to facilitate measurement during the inspection process.
+CV1.7.4​         The circular restricting cross section may not be movable or flexible in any way, e.g. the
+         restrictor must not be part of the movable portion of a barrel throttle body.
+CV1.8​           Turbochargers and Superchargers
+CV1.8.1​         The intake air may be cooled with an intercooler. Only ambient air may be used to remove
+         heat from the intercooler system. Air-to-air and water-to air intercoolers are permitted. The
+         coolant of a water-to-air intercooler system must be plain water without any additives.
+CV1.8.2​         If pop-off valves, recirculation valves, or heat exchangers (intercoolers) are used, they may
+         only be positioned in the intake system as shown in figure 16.
+CV1.8.3​         Plenums anywhere upstream of the throttle body are prohibited. A “plenum” is any tank or
+         volume that is a significant enlargement of the normal intake runner system.
+CV1.8.4​         The maximum allowable internal diameter of the intake runner system between the
+         restrictor and throttle body is 60 mm diameter, or the equivalent area of 2827 mm2 if
+         non-circular.
+CV1.9​           Crankcase / Engine Lubrication Venting
+CV1.9.1​         Any crankcase or engine lubrication vent lines routed to the intake system must be
+         connected upstream of the intake system restrictor.
+CV1.9.2​         Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum
+         devices that connect directly to the exhaust system, are prohibited.
+                    Figure 15: Intake configuration for naturally aspirated engines.
+            Figure 16: Intake configuration for turbocharged or supercharged engines.
+CV2​             FUEL AND FUEL SYSTEM
+CV2.1​           Fuel
+CV2.1.1​         The available fuel types will be unleaded gasoline 91 Octane.
+CV2.1.2​         The vehicles must be operated with the fuels provided at the competition.
+CV2.1.3​         No agents other than fuel and air may be induced into the combustion chamber.
+CV2.1.4​         The temperature of fuel introduced into the fuel system may not be changed with the intent
+         to improve calculated efficiency.
+CV2.2​           Fuel System Location Requirements
+CV2.2.1​         The fuel tank must be located within the rollover protection envelope (see T1.1.16), except
+         the fuel filler neck if it is 350 mm above the ground.
+CV2.2.2​         All parts of the fuel storage and supply system must lie within the surface envelope (see
+         T1.1.18)
+CV2.2.3​         All parts of the fuel storage and supply system must be adequately protected against any
+         heat sources and located at least 50 mm from any exhaust system component.
+CV2.2.4​         All parts of the fuel system which can come in contact with the fuel must be rated for
+         permanent contact with fuel.
+CV2.3​           Fuel Tanks
+CV2.3.1​         The fuel tank is defined as the part of the fuel containment device that is in contact with the
+         fuel. It may be made of a rigid material or a flexible material.
+CV2.3.2​         The fuel tank must be securely attached to the vehicle structure with mountings that allow
+         some flexibility such that chassis flex cannot unintentionally load the fuel tank.
+CV2.3.3​         The fuel tank must not touch any part of the vehicle other than its mounting and parts of the
+         fuel system at any time.
+CV2.3.4 ​        Any fuel tank that is made from a flexible material, for example a bladder fuel cell or a bag
+         tank, must be enclosed within a rigid fuel tank container which is securely attached to the
+         vehicle structure. Fuel tank containers (containing a bladder fuel cell or bag tank) may be
+         load carrying.
+CV2.3.5​         The fuel system must have a provision for emptying the fuel tank. A drain hole or drain
+         valve is required on fuel tanks such that the fuel can directly be drained to the ground or a
+         container or pan kept below the vehicle. The drain hole needs to be easily accessible and
+         should not require disassembly of the tank. If there is a diffuser or floor that runs between
+         the fuel tank and the ground, a hose can be connected to the drain hole such that the drained
+         fuel can be routed around the diffuser/floor and eventually to the ground level.
+CV2.3.6​         The fuel tank, by design, must not have a variable capacity.
+CV2.4​           Fuel Lines for Low Pressure Systems
+CV2.4.1​         Fuel lines between fuel tank and fuel rail and return lines must:
+          ●​ have reinforced rubber fuel lines with an abrasion protection with a fuel hose clamp
+             which has a full 360° wrap, a nut and bolt system for tightening and rolled edges to
+             prevent the clamp cutting into the hose, or
+          ●​ have metal braided hoses with crimped-on or reusable, threaded fittings.
+          ●​ be rated for temperatures of at least 120°C.
+CV2.4.2​         For reinforced rubber fuel lines with hose & clamp style connections beaded or barbed hose
+         fittings must be used.
+CV2.4.3​         Fuel lines must be securely attached to the vehicle and/or engine.
+CV2.4.4​         All fuel lines must be shielded from possible rotating equipment failure or collision
+         damage.
+CV 2.4.5 ​       All fuel lines must be fitted in such a way that any leakage cannot result in the
+         accumulation of fuel in the cockpit.
+CV2.5​           Fuel Injection System Requirements
+         Low Pressure Injection (LPI) fuel systems are those functioning at a pressure below 10 bar
+         and High Pressure Injection (HPI) fuel systems are those functioning at a T10 bar pressure
+         or above. Direct Injection (DI) fuel systems are those where the injection occurs directly
+         into the combustion chamber.
+CV2.5.1​         The following requirements apply to LPI fuel systems:
+          ●​ The fuel lines must comply with CV2.4.
+          ●​ The fuel rail must be securely attached to the engine cylinder block, cylinder head, or
+             intake manifold with mechanical fasteners. The threaded fasteners used to secure the
+             fuel rail are considered critical fasteners and must comply with T10.
+          ●​ The use of fuel rails made from plastic, carbon fiber or rapid prototyping flammable
+             materials is prohibited. However, the use of unmodified Original Equipment
+             Manufacturer (OEM) Fuel Rails manufactured from these materials is acceptable.
+CV2.5.2​         The following requirements apply to HPI and DI fuel systems:
+          ●​ All high pressure fuel lines must be stainless steel rigid line or Aeroquip FC807
+             smooth bore PTFE hose with stainless steel reinforcement and visible Nomex tracer
+             yarn. Use of elastomeric seals is prohibited. Lines must be rigidly connected every 100
+             mm by mechanical fasteners to structural engine components.
+          ●​ The fuel rail must be securely attached to the engine cylinder head with mechanical
+             fasteners. The fastening method must be sufficient to hold the fuel rail in place with the
+             maximum regulated pressure acting on the injector internals and neglecting any
+             assistance from in-cylinder pressure acting on the injector tip. The threaded fasteners
+             used to secure the fuel rail are considered critical fasteners and must comply with T10.
+          ●​ The fuel pump must be rigidly mounted to structural engine components.
+          ●​ A fuel pressure regulator must be fitted between the high and low pressure sides of the
+             fuel system in parallel with the DI boost pump. The external regulator must be used
+             even if the DI boost pump comes equipped with an internal regulator.
+          ●​ Prior to the tilt test specified in IN6, engines fitted with mechanically actuated fuel
+             pumps must be run to fill and pressure the system downstream of the high pressure
+             pump.
+CV2.6​           Fuel Tank Filler Neck and Sight Tube
+CV2.6.1​         The fuel tank must have a filler neck which:
+         ●​ has at least an inner diameter of 35 mm at any point between the fuel tank and the top
+             of the fuel filler cap.
+         ●​ is accompanied by a clear fuel resistant sight tube above the top of the fuel tank with a
+             length of at least 125 mm vertical height for reading the fuel level, see figure 17.
+         ●​ is made of material that is permanently rated for temperatures of at least 120 °C.
+CV2.6.2​         A clear filler neck tube may be used as a sight tube.
+CV2.6.3​         Above the lowest point of the sight tube, the filler neck must not be angled more than 30◦
+         from the vertical.
+CV2.6.4​         A permanent, non-moveable, clear and easily visible fuel level line must be located between
+         12 mm and 25 mm below the top of the visible portion of the sight tube. This line will be
+         used as the fill line for the tilt test (IN6.1), and before and after the endurance test to
+         measure the amount of fuel used during the endurance event.
+                         Figure 17: Minimum requirements fuel tank filler neck.
+CV2.6.5​         The filler neck opening must be directly accessible without removing any parts of the
+         vehicle except for the fuel filler cap.
+CV2.6.6​         The filler neck must have a fuel filler cap that can withstand severe vibrations or high
+         pressures such as could occur during a vehicle rollover event.
+CV2.7​           Tank Filling Requirement
+CV2.7.1​         The fuel tank must be capable of being filled to capacity without manipulating the tank or
+         the vehicle in any manner. The fuel system must be designed in a way that during refueling
+         of the vehicle on a level surface, the formation of air cavities or other effects that cause the
+         fuel level observed at the sight tube to drop after movement or operation of the vehicle
+         (other than due to consumption) is prevented.
+CV2.7.2​         The fuel system must be designed such that the spillage during refueling cannot contact the
+         driver position, exhaust system, hot engine parts, or the ignition system.
+CV2.8​           Venting Systems
+CV2.8.1​         The fuel tank venting systems must be designed such that fuel cannot spill during hard
+         cornering or acceleration.
+CV2.8.2​         All fuel vent lines must be equipped with a check valve to prevent fuel leakage when the
+         tank is inverted. All fuel vent lines must exit outside the bodywork.
+CV2.8.3​         Only check-valves for fuel vent application are permissible. The use of inline, one-way, or
+         non-return one-way check-valves is strictly prohibited. The check-valve must facilitate the
+         unrestricted entry and exit of air when in an upright position, and while in an inverted
+         position, it must block the flow of fluids.
+CV3​             EXHAUST SYSTEM AND NOISE CONTROL
+CV3.1​           Exhaust System General
+CV3.1.1​         The exhaust outlet must be routed to the side or rear of the vehicle and so that the driver is
+         not subjected to fumes at any speed considering the draft of the vehicle.
+CV3.1.2​         The exhaust outlet(s) must not extend more than 450 mm behind the centerline of the rear
+         axle and shall be no more than 600 mm above the ground.
+CV3.1.3​         Any exhaust components (headers, mufflers, etc.) that protrude from the side of the chassis
+         in front of the rear axle must be shielded to prevent contact by persons approaching the
+         vehicle or a driver exiting the vehicle. The temperature of the outer surface must not be
+         harmful to a person touching it.
+CV3.1.4​         The application of fibrous/absorbent material, e.g. “headerwrap”, to the outside of an
+         exhaust manifold or exhaust system is prohibited.
+CV3.2​           Maximum Sound Level
+CV3.2.1​         The maximum sound level test speed for a given engine will be the engine speed that
+         corresponds to an average piston speed of 15.25 m/s. The calculated speed will be rounded
+         to the nearest 500 rpm. The maximum permitted sound level up to this calculated speed is
+         110 dB(C), fast weighting.
+CV3.2.2​         The idle test speed for a given engine will be up to the team and determined by their
+         calibrated idle speed. If the idle speed varies then the vehicle will be tested across the range
+         of idle speeds determined by the team. At idle the maximum permitted sound level is 103
+         dB(C), fast weighting.
+CV4​             SHUTDOWN SYSTEM
+CV4.1​           Shutdown Circuit
+CV4.1.1        ​ The shutdown circuit directly controls all electrical power to the ignition, fuel injectors and
+         all fuel pumps. It must act through a minimum of two mechanical relays. One relay for the
+         fuel pump and at least one relay for injection and ignition.
+         An explanatory schematic of the required shutdown circuit, is shown in figure 18.
+CV4.1.2        ​ The shutdown circuit is defined as a series connection of at least the LVMS (see T11.3), the
+         BSPD (see T11.6), three shutdown buttons (see T11.4), the BOTS (see T6.2) and the inertia
+         switch (see T11.5).
+CV4.1.3        ​ All circuits that are part of the shutdown circuit must be designed in a way that in the
+         de-energized/disconnected state they open the shutdown circuit.
+           Figure 18: Explanatory example schematic of the required shutdown circuit
+EV​ ELECTRIC VEHICLES
+EV1​             DEFINITIONS
+EV1.1​           Tractive System (TS)
+EV1.1.1​         Tractive System (TS) – every part that is electrically connected to the motor(s) and TS
+         accumulators. The LVS may be supplied by the TS if a galvanic isolation between both
+         systems is ensured.
+EV1.1.2​         TS enclosures – every housing or enclosure containing parts of the TS.
+EV1.2​           Galvanic Isolation
+EV1.2.1​         Galvanic Isolation – two electric circuits are defined as galvanically isolated, if all of the
+         following are true:
+          ●​ the resistance between both circuits is ≥500 Ω/V, related to the maximum TS voltage
+             of the vehicle, at a test voltage of maximum TS voltage or 250 V, whichever is higher.
+          ●​ The isolation voltage RMS, AC for 1 min, between both circuits is higher than three
+             times the maximum TS voltage or 750 V, whichever is higher.
+          ●​ The working voltage of the isolation barrier, if specified in the datasheet, is higher than
+             the maximum TS voltage.
+         Capacitors that bridge galvanic isolation must be class-Y capacitors.
+EV1.2.2​         High Current Path– any path of a TS circuitry that, during normal operation, carries more
+         than 1A.
+EV2​             ELECTRIC POWERTRAIN
+EV2.1​           Motors
+EV2.1.1​         Only electric motors are allowed.
+EV2.1.2​         Motor attachments must follow T10.
+EV2.1.3​         Motor casings must follow T7.3.
+EV2.1.4​         The motor(s) must be connected to the accumulator through a motor controller.
+EV2.2​           Power Limitation
+EV2.2.1​         The TS power at the outlet of the TSAC must not exceed 80 kW.
+EV2.2.2​         The TS current at the outlet of the TSAC must not exceed 500A.
+EV2.2.3​         Regenerating energy is allowed and unrestricted with regard to power.
+EV2.2.4 ​        Wheels must not be spun in reverse.
+EV3​             GENERAL REQUIREMENTS
+EV3.1​           Grounding
+EV3.1.1​         TS enclosures, see EV1.1.2, must consist of either
+          ●​ a grounded solid layer made of at least 0:5 mm thick electrically conductive material,
+             aluminum or better, see EV3.1.3 or
+          ●​ be made out of electrically insulating materials providing an isolation resistance of at
+             least 2MΩ, measured at a voltage of 500V, between the inside and the outside of the
+             enclosure. The TS enclosure must be rigid and must prevent possible mechanical
+             penetrations. Protruding electrically conductive parts, such as fasteners or connectors,
+             must follow EV3.1.2
+         The TSAC might use at least 0.9 mm thick steel layer as the grounded layer.
+EV3.1.2​         Electrically conductive seat, driver harness, and firewall mounting points as well as the
+         aluminum layer of the TS firewall, see T4.8, and the LVS ground measuring point, see
+         EV4.7.8, must be grounded, see EV3.1.3.
+EV3.1.3 ​        An electrically conductive part is grounded if its resistance to LVS ground is below 100
+         mΩ, measured with a current of 1 A, and the grounding wire is able to continuously carry at
+         least 10 % of the TS accumulator main fuse current rating.
+EV3.1.4​         Parts of the vehicle which are or may become electrically conductive within 100 mm of any
+         TS component must have a resistance below 100Ω to LVS ground
+EV3.1.5​         The rotating part of the wheels may not be grounded.
+EV3.2​           Overcurrent Protection
+EV3.2.1​         All electrical systems must have appropriate overcurrent protection.
+EV3.2.2          The continuous current rating of the overcurrent protection must not be greater than the
+         continuous current rating of any electrical component, for example wire, busbar or other
+         conductor that it protects.
+         i.e. if multiple pins of a connector are used to carry currents in parallel, each pin must be
+         appropriately protected.
+EV3.2.3        ​ All overcurrent protection devices must have an interrupt current rating which is higher
+         than the theoretical short circuit current of the system that it protects.
+EV3.2.4        ​ All overcurrent protection devices must be rated for the highest voltage in the systems they
+         protect. All devices used must be rated for DC.
+EV3.2.5 ​ All overcurrent protection devices which are part of the TS must not rely on programmable
+  logic. The overcurrent protection function of motor controllers/inverters for the motor
+  outputs may rely on programmable logic.
+EV3.2.6 ​        The overcurrent protection must be designed for the expected surrounding temperature
+         range but at least for 0°C to 85°C.
+EV3.2.7​         The TS high current path through the accumulator(s) must be fused.
+EV4​             TRACTIVE SYSTEM (TS)
+EV4.1​           General Requirements
+EV4.1.1​         The maximum permitted voltage that may occur between any two electrical connections is
+         600 VDC and for motor controller and Accumulator Management System (AMS) internal
+         low power control signals 630 VDC.
+EV4.1.2​         All components in the TS must be rated for the maximum TS voltage.
+         The TS area of a PCB (see EV4.3.6), is considered as one component. Every input
+         connected to the TS must be rated to the maximum TS voltage.
+EV4.1.3​         All components must be rated for the maximum possible temperature which may occur
+         during usage.
+EV4.2​           TS System Enclosures
+EV4.2.1​         TS enclosures, see EV1.1.2, must be labeled with (a) reasonably sized sticker(s) according
+         to “ISO 7010-W012” (triangle with black lightning bolt on yellow background). The sticker
+         must also contain the text “High Voltage” if the voltage is more than 60 VDC or 50 VAC
+         RMS.
+EV4.3​           Separation of Traction System and Grounded Low Voltage System
+EV4.3.1​         The entire TS and LVS must be completely galvanically isolated (see EV1.2.1 and IN4.1.1).
+EV4.3.2​         All connections from a TS component to external devices, such as laptops must include
+         galvanic isolation, see EV1.2.1.
+EV4.3.3​         TS and LVS circuits must be physically segregated such that they are not running through
+         the same conduit or connector, except for interlock circuit connections.
+EV4.3.4​         Where both TS and LVS are present within an TS enclosure, they must be separated by
+         barriers made of moisture-resistant insulating materials or maintain 20 mm spacing through
+         air, or over a surface.
+EV4.3.5​         Components, wires and cables, either inside or outside a casing, capable of movement must
+         be positively restrained to maintain spacing.
+EV4.3.6​         If TS and LVS are on the same PCB, they must be on separate well defined areas of the
+         board, meeting the spacing requirements in Table 5, each area clearly marked with “TS” or
+         “LV”. The outline of the area required for spacing must be marked.
+​                Groves and cut-outs must have a minimum width of 1.5 mm to influence the creepage path.
+         “Conformal coating” refers to a coating insulator on a PCB. Solder resist is not a coating.
+                                                Clearance          Creepage Distance
+                   Voltage
+                                                Distance    General     Conformal Coating
+           0 VDC to 50 VDC                      1.0 mm       4 mm            1.0 mm
+          50 VDC to 150 VDC                     1.0 mm       5 mm            1.0 mm
+         150 VDC to 300 VDC                     1.5 mm      10 mm            2.0 mm
+         300 VDC to 600 VDC                     3.0 mm      20 mm            4.0 mm
+                               Table 5: Spacing required between TS and LV.
+EV4.3.7​         Teams must be prepared to demonstrate spacing on team-built equipment. For inaccessible
+         circuitry, fully assembled spare boards must be available.
+EV4.4​           Positioning of Tractive System Parts
+EV4.4.1​         Except what is permitted according to EV4.4.3, all parts belonging to the TS including
+         cables and wiring must be located within the rollover protection envelope, see T1.1.16.
+         “Part” is the whole device such as the complete HVD.
+EV4.4.2​         Any part of the TS that is less than 350 mm above the ground, except what is permitted
+         according to EV4.4.3, must be protected from impacts, see T3.14. Impact protection must
+         follow T3.15 when having bolted attachments. TS wiring in front of the front hoop may
+         alternatively be shielded by the front bulkhead support structure according to T3.13. The
+         TSAC must be no higher than the top of the impact structure as mentioned in EV5.5.1.
+EV4.4.3​         Outboard wheel motors are allowed only if
+          ●​ an interlock is routed along the TS wiring such that the shutdown circuit, see EV6, is
+             opened before the TS wiring or its clamping fails
+          ●​ an interlock is routed along a suspension member such that the shutdown circuit, see
+             EV6, is opened if the suspension fails
+          ●​ TS wiring is not be able to reach the cockpit opening or the driver regardless of where
+             it breaks
+          ●​ wiring outside of the rollover protection envelope, see T 1.1.15 is minimum length
+          ●​ wiring outside of an impact structure or front bulkhead support structure (see EV4.4.2),
+             is minimum length
+          ●​ Minimum length is the shortest distance plus extra wiring caused by bending radius.
+EV4.5​           Tractive System Insulation, Wiring and Conduit
+EV4.5.1​         All live parts of the TS must be protected from being touched. This must include team
+         members working on or inside the vehicle. This is tested with a 100 mm long, 6 mm
+         diameter insulated test probe when the TS enclosures are in place.
+EV4.5.2​         Insulation material that is rated for the maximum TS voltage must be used. Using only
+         insulating tape or rubber-like paint for insulation is prohibited.
+EV4.5.3​         The temperature rating for TS wiring, connections, and insulation must be appropriate for
+         the expected surrounding temperatures but at least 85°C.
+EV4.5.4​         TS components and containers must be protected from moisture in the form of rain or
+         puddles (see IN8).
+EV4.5.5​         It must be possible to clearly assign and prove the wire gauge, temperature rating, and
+         insulation voltage to each used TS wire.
+EV4.5.6        ​ All TS wiring must be completed to professional standards with appropriately sized
+         conductors and terminals and with adequate strain relief and protection from loosening due
+         to vibration etc.
+EV4.5.7​         TS wiring must be located out of the way of possible snagging or damage.
+EV4.5.8​         All TS wiring that runs outside of TS enclosures must:
+          ●​ Be enclosed in separate orange non-conductive conduit or use an orange shielded
+             cable. The conduit must be securely anchored to the vehicle, but not to wire, at least at
+             each end.
+          ●​ Be securely anchored at least at each end so that it can withstand a force of 200 N
+             without straining the cable end crimp.
+         Body work is not sufficient to meet this enclosure requirement.
+EV4.5.9​         Any shielded TS cable must have the shield grounded.
+EV4.5.10​        Every TS connector outside TS enclosures must include a pilot contact/interlock line which
+         is part of the shutdown circuit. Housings only used to avoid interlocks are prohibited.
+EV4.5.11 ​ All TS connections must be designed so that they use intentional current paths through
+   conductors such as copper or aluminum and should not rely on steel bolts to be the primary
+   conductor.
+EV4.5.12​        All materials used in a stack-up or as a fastener of a TS connection must ensure equal
+         pressure across the full contact area over the entire temperature range. Screw type
+         connectors are allowed to be used inside the TSAC if only it is part of an OEM product
+         given that the OEM product is automotive grade or is tested for appropriate vibrations.
+EV4.5.13 ​ All electrical connections, including bolts, nuts, and other fasteners, in the high current
+   path, see EV1.2.2, of the TS must be secured from unintentional loosening. Fasteners must
+   use positive locking mechanisms, see T10.2, that are suitable for high temperatures, see
+   EV4.5.3.
+         Components, e.g. inverters, certified for automotive use might be allowed without positive
+         locking feature, if connections are completed as recommended by the manufacturers’
+         datasheet and no positive locking is possible.
+EV4.5.14         Teams must be prepared to demonstrate positive locking. For inaccessible connections,
+         appropriate photographs must be available.
+EV4.5.15​        Soldered connections in the TS high current path, see EV1.2.2, are only allowed if all of the
+         following are true:
+          ●​ connections on PCBs
+          ●​ the connected devices are not cells or wires
+          ●​ the devices are additionally mechanically secured against loosening
+EV4.6​           Data Logger
+EV4.6.1​         A calibrated data logger will be provided by the officials and must be inserted during
+         competition. The data logger measures TS voltage and TS current.
+EV4.6.2​         The data logger must be in an easily accessible location so that it is possible to insert,
+         remove or replace it within 15 min in ready to race condition.
+EV4.6.3​         The data logger must not be placed within the accumulator container.
+EV4.6.4​         All current supplying the TS must run through the data logger. The data logger must be
+         inserted in the negative TS supply between the most negative AIR(s) and the inverters.
+EV4.6.5​         The TS voltage sense connection of the data logger must be directly connected, see T1.3.1,
+         to the most positive AIR on the vehicle side. If overcurrent protection is used, it must be a
+         fuse.
+EV4.6.6​         The specification of the data logger will be available on the competition website.
+EV4.7​           Tractive System Measuring point (TSMP)
+EV4.7.1​         Two TSMPs must be installed directly next to the master switches (see EV6.2).
+EV4.7.2​         The TSMPs must be directly connected (see T1.3.1) to the intermediate circuit capacitors
+         even if the HVD has been opened or the TS accumulator is disconnected.
+EV4.7.3​         4 mm shrouded banana jacks rated for 600V CAT III or better must be used for the TSMPs.
+EV4.7.4​         The TSMPs must be directly connected to the positive and negative motor
+         controller/inverter supply. The TSMPs must be marked “TS+” and “TS-” and exclusively
+         mounted on an orange background.
+EV4.7.5​         The TSMPs must be protected by a non-conductive housing that can be opened without
+         tools. The cover must always be mechanically linked to the vehicle.
+EV4.7.6​         Each TSMP must be secured with a current limiting resistor according to the following
+         table. Fusing of the TSMPs is prohibited. The resistors power rating must be chosen such
+         that they are able to continuously carry the current if both TSMPs are short circuited.
+                             Maximum TS Voltage            Resistor Value
+                                     Umax≤ 200 VDC                     5 kΩ
+                            200 VDC <Umax≤ 400 VDC                    10 kΩ
+                           400 VDC <Umax ≤ 600 VDC                    15 kΩ
+EV4.7.7​         All electric connections needed to connect the TSMP to the intermediate circuit capacitors,
+         including bolts, nuts and other fasteners, must be secured from unintentional loosening by
+         the use of positive locking mechanisms. Bolted connections must follow T10.2, soldered
+         connections EV4.5.15.
+EV4.7.8​         Next to the TSMPs a LVS ground measuring point must be installed. A 4 mm black
+         shrouded banana jack must be connected to LVS ground and must be marked “GND”.
+EV4.8​           High Voltage Disconnect (HVD)
+EV4.8.1​         It must be possible to disconnect at least one pole of the TS accumulator by quickly
+         removing an unobstructed and directly accessible element, fuse or connector. It must be
+         possible to disconnect the HVD without removing any bodywork. The HVD must be above
+         350 mm from the ground. Remote actuation of the HVD through a long handle, rope, or
+         wire is not permitted.
+EV4.8.2​         Any ESO must be able to remove the HVD within 10 s when the vehicle is in ready-to-race
+         condition.
+EV4.8.3​         A dummy connector or similar may be required to restore the system’s isolation (see
+         EV4.5). The dummy connector must be attached to the pushbar (see T13.1), if not in use.
+EV4.8.4​         The HVD must be clearly marked with “HVD”.
+EV4.8.5​         No tools must be necessary to open the HVD. An interlock is required (see EV4.5.10).
+EV4.9​           Discharge Circuit
+EV4.9.1​         If a discharge circuit is required to meet EV6.1.5, it must be designed to handle the
+         maximum tractive system voltage permanently.
+         After three subsequent discharges within 15s in total, the discharge time specified in
+         EV6.1.5 may be exceeded. Full discharging functionality must be given after a reasonable
+         time with a deactivated discharge circuit.
+EV4.9.2​         The discharge circuit must be wired in a way that it is always active whenever the shutdown
+         circuit is open. Furthermore, the discharge circuit must be fail-safe such that it still
+         discharges the intermediate circuit capacitors if the HVD has been opened or the TS
+         accumulator is disconnected.
+EV4.9.3​         Fusing of the discharge main current path is prohibited.
+EV4.9.4​         No part of the discharge circuit must be inside the TSAC.
+EV4.9.5​         A discharge circuit must also be present in the handcart unless the charger already has it.
+EV4.10​          Tractive System Active Light (TSAL)
+EV4.10.1​        The vehicles must include a single TSAL that must indicate the TS status. The TSAL must
+         not perform any other functions. A TSAL with multiple LEDs in one housing is allowed.
+EV4.10.2​        The TSAL itself must have a red light, flashing continuously with a frequency between 2
+         Hz and 5 Hz and a duty cycle of 50%, active if and only if the LVS is active and the voltage
+         across DC-link capacitors exceeds
+          ●​ 60 VDC or 50 VAC RMS
+          ●​ Half the nominal TS voltage
+         whichever is lower.
+EV4.10.3​        The TSAL itself must have a green light, continuously on, active if and only if the LVS is
+         active and ALL of the following conditions are true:
+          ●​ All AIRs are opened.
+          ●​ The pre-charge relay, see EV5.7.2, is opened.
+          ●​ The voltage at the vehicle side of the AIRs inside the TSAC does not exceed 60 VDC
+             or 50 VAC RMS.
+EV4.10.4 ​ The mentioned voltage detection must be performed inside the respective TS enclosure.
+EV4.10.5​        The mentioned states of the relays (opened/closed) are the actual mechanical states. The
+         mechanical state can differ from the intentional state, i.e. if a relay is stuck. Any circuitry
+         detecting the mechanical state must meet EV5.6.2.
+EV4.10.6 ​ The voltage detection circuit of the red light and the relay state and voltage detection circuit
+   of the green light must be independent. Any plausibility check between both lights is not
+   allowed. A TSAL state with both lights simultaneously active might occur and must not be
+   prevented.
+EV4.10.7        The TSAL must:
+          ●​ Be located lower than the highest point of the main hoop and including the mounting
+             within the rollover protection envelope, see T1.1.15.
+          ●​ Be no lower than 75 mm from the highest point of the main hoop.
+          ●​ Not be able to contact the driver’s helmet in any circumstances.
+EV4.10.8 ​ The entire illuminated surface of the TSAL must be clearly visible:
+          ●​ Except for angles less than 10° on each side which are blocked by the main hoop.
+          ●​ From a point 1.60 m vertically from ground level, within 3 m horizontal radius from
+             the TSAL.
+          ●​ In direct sunlight.
+EV4.10.9 ​ The TSAL and all needed circuitry must be hard wired electronics. Software control is not
+   permitted.
+EV4.10.10​ A green indicator light in the cockpit that is easily visible even in bright sunlight and clearly
+   marked with “TS off” must light up if TSAL green light is on, see EV4.10.3. ​
+EV4.10.11 Signals influencing the TSAL and the indicator according to EV4.10.10 are SCS, see T11.9.
+  The individual safe state of each of the TSAL lights is off. The TSAL’s red light must not
+  be illuminated for a visible check, see T11.9.6.​
+EV4.10.12 ​ The TSAL’s red light voltage detection circuit must include SCS Check, as required by
+    T11.9.2(b), and turn TSAL red light off in case of sensor signal failure.
+EV4.10.13 TSAL green light must enter safe state:
+          ●​ if TSAL's green light relay state detection circuit detects implausibility between the
+             intentional and mechanical state of the relay (AIR and Precharge relay)
+          ●​ if TSAL's green light voltage detection circuit detects implausibility, as required by
+             T11.9.2(b)
+EV4.10.14 ​ A latching circuit is required to latch safe state caused by EV4.10.13. It must not be
+    triggered during normal operation conditions and must only be reset by power-cycling the
+    LVS.
+EV4.11​          Activating the Tractive System
+EV4.11.1​        The TS is active if any of the AIRs or the pre-charge relay is closed.
+EV4.11.2​        The driver must be able to activate and deactivate the TS from within the cockpit without
+         the assistance of any other person.
+EV4.11.3​        The ASR must be able to activate the TS from outside the vehicle with an external TS
+         activation button in proximity to the TSMS if and only if the ASMS is in “On” position.
+EV4.11.4​        Closing the shutdown circuit by any part defined in EV6.1.2 must not (re-)activate the
+         tractive system. Additional action must be required.
+EV4.11.5​        The AS must not be able to (re-)activate the TS.
+EV4.11.6​        The vehicle is ready to drive as soon as the motor(s) will respond to the input of the APPS.
+EV4.11.7​        After the TS has been activated, additional actions must be required by the driver to set the
+         vehicle to ready-to-drive mode (e.g. pressing a dedicated start button). The transition to
+         ready-to-drive mode must only be possible during the actuation of the mechanical brakes
+         and a simultaneous dedicated additional action.
+EV4.11.8​        The ready-to-drive mode must be left immediately when the shutdown circuit is opened.
+EV4.12​          Ready-To-Drive Sound
+EV4.12.1​        The vehicle must make a characteristic sound, continuously for at least 1 s and a maximum
+         of 3 s while entering R2D mode.
+EV4.12.2​        The sound level must be a minimum of 80 dBA and a maximum of 90 dBA, fast weighting
+         in a radius of 2 m around the vehicle.
+EV4.12.3​        The used sound must be easily recognizable. No animal voices, song parts or sounds that
+         could be interpreted as offensive will be accepted.
+EV4.12.4​        The vehicle must not make any other sounds similar to the ready-to-drive sound.
+EV5​             TRACTIVE SYSTEM ENERGY STORAGE
+EV5.1​           Definitions
+EV5.1.1​         Cell – a battery cell or super-capacitor.
+EV5.1.2​         Cell Energy – the maximum cell voltage times the nominal capacity of the used cell.
+EV5.1.3​         TS Accumulator – all cells that store the electrical energy to be used by the TS as a whole.
+EV5.1.4​         TS Accumulator Container (TSAC) – a container which contains the TS accumulator.
+EV5.1.5​         TS Accumulator Segments – sub-divisions of the TS accumulator.
+EV5.2​           Allowed Tractive System Accumulators
+EV5.2.1​         All types of accumulators except molten salt and thermal batteries are allowed.
+EV5.2.2​         Fuel cells are prohibited.
+EV5.3​           Tractive System Energy Storage – General Requirements
+EV5.3.1​         All cells which store the TS energy must be enclosed in (an) accumulator container(s).
+EV5.3.2​         Each accumulator segment must not exceed a maximum static voltage of 120 VDC and a
+         maximum energy of 6 MJ (see EV5.1.2) and a maximum mass of 12 kg.
+EV5.3.3​         Spare cells must be stored in an electrically insulated container made of fire retardant
+         material, see T1.2.1. The cells must be securely fixed inside the container to prevent any
+         movement. The container must be labeled as specified in EV5.3.7. If this container is placed
+         within another container, the outer container must also be labeled in accordance with
+         EV5.3.7.
+EV5.3.4 ​ Spare accumulators and spare cells must be presented at Technical Inspection in a container
+  that complies with EV5.3.7.
+EV5.3.5​         It must be possible to open the TSAC for technical inspection.
+EV5.3.6​         Each TSAC must be removable from the vehicle while still remaining rules compliant
+         without the need to install extra components. A dummy connector or similar may be used to
+         restore the system’s isolation (see EV4.5).
+EV5.3.7​         The vehicle number, the university name, the ESO phone number(s), cell chemistry used
+         and max TS voltage must be displayed and written in Roman Sans-Serif characters of at
+         least 20 mm high on the lid of each accumulator container. The characters must be clearly
+         visible and placed on a high contrast background.
+EV5.4​           Tractive System Energy Storage – Electrical Configuration
+EV5.4.1​         If the TSAC is made from an electrically conductive material, the insulation barrier must be
+         adequately protected against conductive penetrations.
+EV5.4.2​         Every TSAC must contain at least one fuse and at least two AIRs (see EV5.6 and EV3.2.7).
+EV5.4.3​         LVS must not be included in the TSAC except where inherently required. Exceptions
+         include the AIRs, TS DC/DC converters, the Accumulator Management System(AMS), the
+         Insulation Monitoring Device (IMD), the TSAL’s green light circuitry, and cooling fans.
+EV5.4.4​         Maintenance plugs must allow electrical separation of all internal cell segments (see
+         EV5.3.2). The separation must affect both poles of all segments including the first and last
+         segment.
+EV5.4.5 ​        Maintenance plugs must
+          ●​ not require tools to separate the TSAC segments.
+          ●​ be non-conductive on surfaces that do not provide any electrical connection.
+          ●​ be designed in a way that it is physically impossible to electrically connect them in any
+             way other than the design intent configuration.
+          ●​ protected against accidental reconnection.
+          ●​ be designed such that it is clearly visible whether the connection is open or closed.
+             Electrically controlled switches must not be used.
+          ●​ should be completely detached from the TSAC when in a removed state i.e they should
+             be kept in a separate box.
+         Upon removal of all maintenance plugs, no voltage should be present at the TSAC side of
+         AIR.
+EV5.4.6​         Each TS accumulator segment must be electrically insulated by the use of suitable and fire
+         retardant (see T1.2.1), material between the segments and on top of the segment to prevent
+         arc flashes caused by inter segment contact or by parts/tools accidentally falling into the
+         TSAC during maintenance.
+EV5.4.7​         Every wire used in a TSAC, regardless of whether it is part of the LVS or TS, must follow
+         EV4.5.2, EV4.5.3, and EV4.5.5, the exception being wires used in the intent of EV5.8.11.
+EV5.4.8​         Each TSAC must have a prominent indicator, a voltmeter, or a red LED visible even in
+         bright sunlight. If a red LED is used as an indicator, it must continuously illuminate at its
+         full brightness whenever a voltage greater than 60VDC or half the maximum TS voltage,
+         whichever is lower, is present at the vehicle side of the AIRs.
+EV5.4.9​         The indicator must be clearly visible while disconnecting the TSAC from the vehicles. The
+         indicator must be clearly marked with “Voltage Indicator”.
+EV5.4.10​        The indicator must be hard-wired electronics without software control, directly and only
+         supplied by the TS from the vehicle side of the AIRs, and always working, even if the
+         accumulator is disconnected from the LVS or removed from the vehicle.
+EV5.5​           Tractive System Energy Storage – Mechanical Configuration
+EV5.5.1        ​ All TSACs must lie fully within and be attached to the primary structure. In side view the
+         TSACs may not exceed the height of the impact structure, see T3.14.
+EV5.5.2        ​ The structures surrounding the TSACs must protect it from impacts, see T3.14. Impact
+         protection must follow T3.15 when having bolted attachments. No part of the TSAC may be
+         part of the primary structure.
+EV5.5.3​         All materials used inside the TSAC and the TSAC itself, as well as all structural parts used
+         to comply with EV5.5.8 must be fire retardant, see T1.2.1. All calculations must be
+         conducted for an ambient temperature of 60°C except for metallic materials and continuous
+         fiber-reinforced laminates.
+EV5.5.4​         The design of the TSAC and its contents, calculations and/or tests must be documented in
+         the ASES. This includes materials used, drawings, images, fastener locations, segment
+         weight, cell, and segment position.
+EV5.5.5​         TSAC(s) must be constructed of steel or aluminum. With the following requirements:
+          ●​ The bottom of the TSAC must be at least 1.25 mm thick if made from steel or 3.2 mm
+             if made from aluminum.
+          ●​ The internal and external vertical walls, covers and lids must be at least 0.9 mm thick if
+             made from steel or 2.3 mm if made from aluminum.
+         Alternative materials are allowed with proof of equivalency per T3.3 or for composite
+         materials per EV5.5.6. When alternative materials are used, test samples must be presented
+         at technical inspection.
+EV5.5.6​         Composite TSAC(s) must satisfy the following requirements:
+          ●​ Data obtained from the laminate perimeter shear strength test and three point bending
+             test (T3.5), should be used to prove adequate strength is provided.
+          ●​ Each attachment point requires steel backing plates with a minimum thickness of 2
+             mm. Alternate materials may be used for backing plates if equivalency is approved.
+          ●​ The calculations and physical test results must be included in the ASES.
+EV5.5.7        ​ If any structural part of the TSAC is manufactured using additive processes, physical testing
+         must verify compliance with EV5.5.9. Test samples must be produced on the same machine
+         with identical parameters as the final part. Calculations must account for anisotropic
+         material properties, and all results must be documented in the ASES.
+EV5.5.8        ​ TS accumulator segments, see EV5.3.2, must be separated by internal vertical walls which
+         extend upwards until the lid. Openings must follow EV5.5.14.
+EV5.5.9        ​ The TSAC, its mounting to the chassis, and the mounting of each cell to the TSAC must be
+         designed to withstand the accelerations defined in T9.3.1. All TSAC attachment points must
+         follow EV5.5.15. TSACs made of materials as stated in EV5.5.5 or EV5.5.6 may need
+         further reinforcement to comply with this rule.
+EV5.5.10        ​Pouch cells must be fixed using one or both of the large surface(s) only. Each used surface
+         must be fixed on at least 80%. Tabs of pouch cells must not carry mechanical loads and
+         must not press into the pouch.
+EV5.5.11​        To fulfil EV5.5.9, each cell must not exceed 0.05MPa shear and 1.0MPa compressive
+         stress, calculated using 80% of the nominal large cell surface area. Proof must be provided
+         in the ASES. Without stress analysis, a maximum of 6 pouch cells may be mechanically
+         attached in series.
+EV5.5.12​        Friction-based cell mounting requires physical testing. Mechanically representative test
+         cells or cell mockups can be used for testing.
+EV5.5.13 ​ All fasteners used within or to mount the TSAC must comply with T10. Fasteners within
+   the TSAC used for non-structural parts, e.g. PCBs, do not have to follow T10.1.2.
+   Fasteners made of electrically non-conductive material within the TSAC used for
+   non-structural parts do not have to follow T10.
+EV5.5.14 ​ The AIRs and the main fuse (see EV3.2.7) must be separated with an electrically insulated
+   and fire retardant material (see T1.2.1) from the TS accumulator. Air is not considered to
+   be a suitable insulation material in this case.
+EV5.5.15​        The TSAC must be mounted using at least 4 attachment points. T3.16.6 does not apply to
+         the number of attachment points. Any brackets used must be made of either 1.6mm thick
+         steel or 4mm thick aluminium and must have gussets to support bending loads.
+EV5.5.16 ​ Holes, both internal and external, in the TSAC are only allowed for the wiring-harness,
+   ventilation, cooling or fasteners. Holes can extend to the edge of a wall. The TSAC must
+   still be compliant with all other rules, especially the ones concerning its structural
+   requirements. The total cutout area must be below 25% of the area of the respective single
+   wall. External holes must be sealed according to EV4.5.
+EV5.5.17 ​ External openings in the TSAC or mounted ducts must not point toward the driver or the
+   operator of the accumulator hand cart even though there is a firewall, see T4.8, in between.
+   Ducts and their mounting must be fire retardant, see T1.2.1, and properly sealed.
+EV5.5.18 ​ A sticker according to “ISO 7010-W012” (triangle with black lightning bolt on yellow
+   background) with triangle side length of at least 100 mm and the text “Always Energized”
+   must be applied on every TSAC. The sticker must also contain the text “High Voltage” if
+   the voltage is more than 60 VDC or 50 VAC RMS.
+EV5.5.19 ​ Any TS accumulators that may vent an explosive gas must have a ventilation system to
+   prevent the vented gas from reaching an explosive concentration.
+EV5.5.20 ​ Every TSAC which is completely sealed must also have a pressure relief valve to prevent
+   high-pressure in the container.
+EV5.6​           Accumulator Isolation Relays (AIRs)
+EV5.6.1​         At least two AIRs must be fitted inside each accumulator container.
+EV5.6.2​         The AIRs must open both poles of the accumulator. If the AIRs are open, no TS voltage
+         may be present outside of the accumulator container and the vehicle side of the AIRs must
+         be galvanically isolated from the accumulator side (see EV1.2.1).
+EV5.6.3​         The AIRs must be mechanical relays of a “normally open” type.
+EV5.7​           Pre-Charge Circuit
+EV5.7.1​         A circuit that ensures that the voltage at the vehicle side of the AIRs is pre-charged to at
+         least 95% of the actual TS accumulator voltage before closing the second AIR must be
+         implemented.
+EV5.7.2​         The pre-charge circuit must use a mechanical, normally open type relay. All pre-charge
+         current must pass through this relay.
+EV5.8​           Accumulator Management System (AMS)
+EV5.8.1​         Each TS accumulator must be monitored by an AMS whenever the LVS is active or the
+         accumulator is connected to a charger.
+EV5.8.2​         Every TSAC must contain its full AMS including its own and AMS exclusive SDC power
+         stage, see EV6.1.
+EV5.8.3         The AMS must continuously measure
+            a.​ all cell voltages
+            b.​ the TS current
+            c.​ the temperature of thermally critical cells
+            d.​ for lithium based cells: the temperature of at least 30% of the cells equally distributed
+                within the accumulator container(s)
+EV5.8.4​         The maximum cell temperature is 60ºC or the limit stated in the cell data sheet, whichever
+         is lower.
+EV5.8.5​         The temperature sensor must be mounted on the electrically conducting surface of the cell.
+         The placement must represent the maximum temperature location on that conducting
+         surface under:
+          ●​ Maximum charge and discharge conditions
+          ●​ Maximum cooling effectiveness
+          ●​ 30◦C ambient temperature
+         If the maximum temperature occurs on a non-conductive part of the cell body, the sensor
+         must be placed on the electrically conducting surface closest to that point.
+EV5.8.6​         The temperature sensor must be in rigid, direct contact with the electrically exposed
+         conducting surface of the cell. Use of thermal adhesive is permitted; however, if used, the
+         maximum allowable monitored cell temperature must be derated, with justification
+         provided in the ESF.
+EV5.8.7​         Teams must justify the sensor placement in the ESF/ASES, including:
+          ●​ Estimation of measurement error between the sensor location and the true maximum
+             temperature
+          ●​ Consideration of thermal resistances, electrical measurement error and cooling effects
+EV5.8.8​         A single temperature sensor may monitor multiple cells only if all monitored cells fully
+         comply with the above requirements.
+EV5.8.9 ​        The AMS must open the SDC, if a critical voltage, temperature, or current value according
+         to the cell manufacturer’s datasheet or these rules persistently occurs for more than:
+          ●​ 500 ms for voltage and current values
+          ●​ 1 s for temperature values
+         The accuracy and noise of the measurement must be taken into account for these.
+EV5.8.10​        AMS cell voltage measurement inputs, temperature measurement inputs, and supply voltage
+         of decentralized AMS slaves may be rated below the maximum TS voltage.
+EV5.8.11​        A red indicator light in the cockpit that is easily visible from inside and outside the cockpit
+         even in bright sunlight and clearly marked with the lettering “AMS” must light up if the
+         AMS opens the shutdown circuit. It must stay illuminated until the error state has been
+         manually reset (see EV6.1.6). Signals controlling this indicator are SCS (see T11.9).
+EV5.8.12​        AMS signals are System Critical Signals, see T11.9. The loss of a measurement connection,
+         that leads to a violation of EV5.8.3, must result in an open SDC.
+EV5.8.13 ​ It must be possible to interrupt the measurement signal path such that violations in each part
+   of the continuous monitoring of the AMS, see EV5.8.3, can be individually triggered during
+   Technical Inspection. It must be possible to demonstrate this check on all of the segments of
+   the accumulator during the event.
+EV5.8.14​        The AMS must be able to read and display all measured values according to EV5.8.3 in a
+         single overview e.g. by connecting a laptop to the AMS at any place and any time e.g.
+         inside the dynamic area.
+EV6​             SHUTDOWN CIRCUIT AND SYSTEMS
+EV6.1 ​          Shutdown Circuit
+EV6.1.1​         The shutdown circuit directly carries the current driving the AIRs, see EV5.6, and the
+         pre-charge circuitry, see EV5.7.
+EV6.1.2​         The shutdown circuit is defined as a series connection of at least two master switches, three
+         shutdown buttons, the BOTS (see T6.2), the IMD, the inertia switch (see T11.5), the BSPD
+         (see T11.6), all required interlocks and the AMS. An explanatory schematic of the required
+         shutdown circuit, excluding any possible interlock circuitry, is shown in figure 19 and
+         figure 20.
+EV6.1.3​         All parts of the shutdown circuit defined in EV6.1.2 must be on the high-side connection of
+         the AIR coils.
+EV6.1.4​         The Tractive System Master Switch (TSMS) (see EV6.2) must be the last switch before the
+         AIRs except for pre-charge circuitry and hardwired interlocks.
+EV6.1.5​         If the SDC is opened the TS must be shut down by opening all AIRs as well as the
+         pre-charge relay and the voltage in the TS must drop to below 60 VDC and 50 VAC RMS
+         in less than 5 s. All TS accumulator current flow must stop immediately.
+         The action of opening the AIRs may be delayed by ≤250 ms to signal the action to the
+         motor controllers and reduce the TS current before the AIRs are opened. The AIR supply
+         must be abruptly switched off before reaching the minimum AIR supply voltage.
+           Figure 19: Explanatory example schematic of the required shutdown circuit
+  Figure 20 : [DC ONLY] Explanatory example schematic of the required shutdown circuit
+EV6.1.6​         If the shutdown circuit is opened by the AMS or the IMD, it has to be latched open by a
+         non-programmable logic that can only be manually reset by a person at the vehicle who is
+         not the driver.
+EV6.1.7​         All circuits that are part of the shutdown circuit must be designed in a way, that in
+         thede-energized/disconnected state they are open such that each circuit will remove the
+         current controlling the AIRs.
+EV6.1.8​         It must be possible to demonstrate that all features of the shutdown circuit function
+         correctly. This includes all interlocks.
+EV6.1.9​         Every system that is required to or is able to open the shutdown circuit must have its own,
+         non-programmable, power stage to achieve this. The respective power stages must be
+         designed to be able to carry the shutdown circuit current, e.g. AIR inrush currents, and such
+         that a failure cannot result in electrical power being fed back into the electrical shutdown
+         circuit.
+EV6.1.10​        The shutdown buttons, the BOTS, the TSMS and all interlocks must not act through any
+         power stage.
+EV6.1.11​        All signals influencing the shutdown circuit are SCSs (see T11.9).
+EV6.2​           Tractive System Master Switch (TSMS)
+EV6.2.1​         A TSMS according to T11.2 must be part of the shutdown circuit (see EV6.1.2).
+EV6.2.2 ​ The TSMS must be fitted with a “lockout/tagout” capability to prevent accidental activation
+  of the TS. The ESO must ensure that it is locked in the off position whenever work is done
+  on the vehicle or no ESO is present.
+EV6.2.3 ​ The TSMS must be mounted in the middle of a completely orange circular area of ≥50 mm
+  diameter placed on a high contrast background.
+EV6.2.4 ​ The TSMS must be marked with “TS” and a symbol according to “ISO 7010-W012”
+  (triangle with black lightning bolt on yellow background).
+EV6.3​           Insulation Monitoring Device (IMD)
+EV6.3.1​         Every vehicle must have an IMD installed in the TS system.
+EV6.3.2​         The IMD must be a Bender A-ISOMETER® iso-F1 IR155-3203, -3204, -4203, or -4204, or
+         a Bender ISOMETER® iso165C-1, iso175, or equivalent IMD approved for automotive use.
+         Equivalency may be approved by the officials’ based on the following criteria: robustness
+         to vibration, operating temperature range, IP rating, availability of a direct output, a self-test
+         facility and must not be powered by the system that is monitored.
+EV6.3.3​         The response value of the IMD must be set to ≥500 Ω/v, related to the maximum TS
+         operation voltage.
+EV6.3.4​         The response value must not be changed after electrical inspection.
+EV6.3.5​         The IMD must be connected on the vehicle side of the AIRs.
+EV6.3.6        ​ One IMD chassis ground measurement line must be connected to the grounded TSAC or the
+         respective grounded enclosure of the IMD. The other chassis ground measurement line
+         must be connected to the main hoop. Each connection must use a separate conductor, rated
+         for at least maximum TS voltage. An open circuit in any of this ground measurement
+         connections must result in an opened shutdown circuit.
+EV6.3.7​         In case of an insulation failure or an IMD failure, the IMD must open the shutdown circuit.
+         This must be done without the influence of any programmable logic. See also EV6.1.6
+         regarding the re-activation of the TS after an insulation fault.
+EV6.3.8​         A red indicator light in the cockpit that is easily visible from inside and outside the cockpit
+         even in bright sunlight and clearly marked with the lettering “IMD” must light up if the
+         IMD opens the shutdown circuit. It must stay illuminated until the error state has been
+         manually reset (see EV6.1.6). Signals controlling this indicator are SCS (see T11.9).
+EV7​             CHARGERS
+EV7.1​           Chargers General Requirements
+EV7.1.1​         Only chargers presented and sealed at technical inspection are allowed. All connections of
+         the charger(s) must be isolated and covered. No open connections are allowed.
+EV7.1.2        ​ Exposed conductive parts and the TSAC must be connected to protective earth (PE).
+EV7.1.3​         All chargers must either be accredited to a recognized standard e.g. CE, or when built by
+         the team, must comply with all electrical requirements for the vehicle TS, e.g. EV4.3,
+         EV3.1 and EV4.2.
+EV7.1.4​         TS charging leads must be orange.
+EV7.1.5​         When charging, the AMS must be active and must be able to open the SDC, see EV7.2.
+EV7.1.6​         The charger must include a push-type emergency stop button which has a minimum
+         diameter of 24mm. It must be clearly labeled and easily visible.
+EV7.1.7​         When charging, an IMD as described in EV6.3 must be active and must be able to open the
+         SDC, see EV7.2, The second chassis ground measurement line must be connected to the
+         casing of the charger.
+EV7.1.8​         An IMD indicator light as defined in EV6.3.7 must be available during charging.
+EV7.1.9          The Handcart must include a single TSAL that must indicate the TS status, see EV4.10.2,
+         EV4.10.3. The TSAL must not perform any other functions. A TSAL with multiple LEDs
+         in one housing is allowed.
+EV7.1.10​        The charger must include TSMPs as described in EV4.7. The TSMPs must be connected to
+         the TS output of the charger and placed behind the firewall away from fire direction.
+EV7.1.11​        All the user interfaces (TSMP, ESS, indicators etc) should be towards and the operator side
+         of the handcart
+EV7.2​           Charging Shutdown Circuit
+EV7.2.1​         The charging Shutdown Circuit (SDC) consists of at least the charger shutdown button, see
+         EV7.1.6, the IMD, the AMS, and the charging leads’ interlocks.
+EV7.2.2​         If the SDC is opened the charging system must remain disabled and the SDC opened until it
+         is manually reset. Closing the SDC by any part defined in EV7.2.1 must not (re-)activate
+         the TS, see EV4.11.1, and the voltage at the TS connector has to remain below 60VDC or
+         50VACRMS.
+EV7.2.3​         The charging shutdown systems must comply with EV6.1.1, EV6.1.5, EV6.1.7, EV6.1.8
+         and EV6.1.9.
+EV7.2.4​         All signals influencing the charger shutdown circuit are SCS (see T11.9).
+EV8​             TS ACCUMULATOR CONTAINER HAND CART
+EV8.1​           TS Accumulator Container Hand Cart
+EV8.1.1​         A hand cart(s) must be used for transporting the accumulator container(s) around the
+         competition site.
+EV8.1.2​         The hand cart must have at least four wheels.
+EV8.1.3​         The hand cart must have a brake which is always on and only released if someone pushes
+         the handle, or similar.
+EV8.1.4​         The brake must be capable of stopping the fully loaded accumulator container hand cart.
+EV8.1.5​         The hand cart must be easily moved when the brake is released.
+EV8.1.6​         The hand cart must be able to carry the load of the TSAC(s).
+EV8.1.7 ​        The hand cart must provide a firewall to protect the person while moving the hand cart. The
+         firewall must have the same width as the hand cart, appropriately protect the legs and body,
+         and be at least 30 cm higher than the hand cart handle and the TSAC. The firewall must be
+         made from a rigid, fire retardant material, see T1.2.1, and be transparent from 1.3 m above
+         the ground.
+EV8.1.8         The TSAC(s) must be mechanically fixed to the hand cart to enable safe transportation.
+EV8.1.9 ​        The TSAC(s) must not protrude the hand cart.
+EV8.1.10 ​ The TSAC(s) must be protected from vibrations and shocks during normal operation of the
+   cart, e.g. by the use of air tires.
+EV8.1.11 ​ The hand cart itself must have a label according to EV5.3.7 on its firewall maximum 1.3 m
+   above the ground. The label should be facing towards the person moving the handcart.
+EV8.1.12 ​ The overall floor space used by the fully loaded hand cart must not exceed 1200mm x
+   800mm. If the TSAC is larger than the allowed floor space, exceptions may be approved by
+   the officials prior to the competition.
+EV9​             ELECTRICAL SYSTEM FORM (ESF) and FAILURE MODES
+         AND EFFECTS ANALYSIS (FMEA)
+EV9.1​           [EV ONLY] Electrical System Form (ESF)
+EV9.1.1​         Prior to the competition, all teams must submit clearly structured documentation of their
+         entire electrical system (including control and TS) called the ESF.
+EV9.1.2​         Templates of the ESF shall be made available on the competition website.
+EV9.2​           [EV ONLY] Failure Modes and Effects Analysis (FMEA)
+EV9.2.1​         Teams must submit a complete failure modes and effects analysis (FMEA) of the TS by the
+         deadline published on the competition website.
+EV9.2.2​         A template including required failures to be described will be made available online.
+         Pictures, schematics and data sheets referenced in the FMEA must be included in the
+         FMEA on additional table pages.
+IN​ TECHNICAL INSPECTIONS
+IN1​             GENERAL
+IN1.1​           Technical Inspection Process
+IN1.1.1​         The technical inspection is divided into the following parts:

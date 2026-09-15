@@ -1,0 +1,130 @@
+T14.1.1​         Each vehicle must implement a full AS according to T14, to run in autonomous mode.
+T14.1.2​         Section Removed
+T14.2​           Data Logger
+T14.2.1​         The officials will provide a standardized data logger that must be installed during the event.
+         Further specifications for the data logger and required hardware and software interfaces will
+         be shared on a separate document that will be published on the competition website.
+T14.2.2​         The team needs to provide two sets of signals to the data logger:
+          ●​ Basic set of signals as defined on a separate document that will be published on the
+             competition website.
+          ●​ Vehicle-individual set of signals that is monitored by the ASB to ensure redundancy
+             and fault detection
+T14.2.3​         Section Removed
+T14.3​           Remote Emergency System (RES)
+T14.3.1​         Every vehicle must be equipped with a standard RES specified in a separate document
+         that will be published on the competition website. The system consists of two parts, the
+         remote control and the vehicle module.
+T14.3.2​         The RES must be purchased by the team.
+T14.3.3​         The RES has two functions:
+          ●​ When the remote emergency stop button is pressed, it must open the SDC defined in
+             T14.4.
+          ●​ When the “Go” button is pressed, the preselected autonomous mission is started.
+T14.3.4​         The RES vehicle module must be directly, see T1.3.1, integrated in the vehicle’s SDC with
+         one of its relays hard-wired in series to the shutdown buttons.
+T14.3.5​         The RES relay, which is integrated into the SDC, must be bypassed by a normally closed
+         relay, when driving manually. The relay must:
+          ●​ Be directly supplied, see T1.3.1, by the ASMS, see T14.5
+          ●​ Have a safety certified forcibly guided or a mirrored normally open contact which is
+             directly connected, see T1.3.1, in series to the ASMS.
+T14.3.6​         The antenna of the RES must be mounted unobstructed and without interfering parts in
+         proximity, e.g. other antennas, etc.
+T14.4​           Shutdown Circuit
+T14.4.1​         The SDC may only be closed by the AS, if the following conditions are fulfilled:
+          ●​ Manual Driving: Manual Mission is selected, the AS has checked that ASB is
+             deactivated,i.e. no autonomous brake actuation possible.
+          ●​ Autonomous Driving: Autonomous Mission is selected, ASMS is switched on and
+             sufficient brake pressure is built up,i.e. brakes are closed.
+T14.5​           Autonomous System Master Switch (ASMS)
+T14.5.1​         Each vehicle must be equipped with an ASMS according to T11.2.
+T14.5.2​         The ASMS must be mounted in the middle of a completely blue circular area of ≥50mm
+         diameter placed on a high contrast background.
+T14.5.3​         The ASMSmust be marked with “AS”.
+T14.5.4​         The power supply of all steering and brake actuators must be switched by the LVMS and
+         the ASMS. Other than stated in T11.2.1, a relay may be used as part of the ASMS.
+T14.5.5​         When the ASMS is in “Off” position, the following must be fulfilled:
+          ●​ No steering, braking and propulsion actuation can be performed by request of the
+             autonomous system.
+          ●​ The sensors and the processing units can stay operational.
+          ●​ The vehicle must be able to be pushed as specified in A6.7.
+          ●​ It must be possible to operate the vehicle manually as a normal CV or EV.
+T14.5.6​         While the ASMS is switched to the “On” position
+          ●​ no person may be (seated) inside the vehicle.
+          ●​ no other manual steps other than activating the TS may be performed at the vehicle.
+T14.5.7​         The ASMS must be fitted with a “lockout/tagout” capability to prevent accidental activation
+         of the AS. The ASR must ensure that the ASMS is locked in the off position whenever the
+         vehicle is outside the dynamic area or driven in manual mode.
+T14.6​           Steering Actuation
+T14.6.1​         Steering system actuation, i.e. movement, must only happen if the vehicle is in R2D mode
+         or during “AS Emergency”, see T14.8.3.
+T14.6.2​         Manual steering must be possible without manual release steps, e.g. operating manual
+         valves and/or (dis-)connecting mechanical elements, while the ASMS is switched “Off”.
+T14.7​           Actuator Decoupling and Sensor Repositioning
+T14.7.1​         Actuators may be disconnected if the decoupling mechanism cannot block manual
+         operation in any position.
+T14.7.2​         Sensors according to T11.11 may be repositioned to multiple fixed positions if full rules
+         compliance is ensured in all fixed positions.
+T14.7.3​         The mechanisms used for actuator decoupling, see T14.7.1, or sensor repositioning, see
+         T14.7.2, must ensure that
+          ●​ no parts except covers are removed from the vehicle.
+          ●​ covers are only removed from the vehicle temporarily during the process.
+          ●​ all parts remain in physical contact to the vehicle without using a tether line or similar,
+             i.e. fasteners may be loosened but must not be fully undone.
+          ●​ they are securely locked in all (fixed) positions.
+T14.8​           Autonomous System Status Definitions
+T14.8.1​         The EBS is considered to be “activated”, if the power supply path defined in T15.2.2 is cut
+         after passing the initial checkup sequence, see T15.3.1. Brakes may only be released by
+         operating the deactivation point(s) defined in T15.1.7.
+T14.8.2​         The EBS is no longer considered to be activated, if all brakes have been released using the
+         deactivation point(s) defined in T15.1.7.
+T14.8.3​         The status of the AS must be determined according to the flowchart in Figure 15.
+                                         Figure 15: AS Status Flowchart
+T14.8.4​         In autonomous mode, R2D mode may only be entered by the “Go” signal from the RES,
+         after the system has remained in “AS Ready” for at least 5s.
+T14.8.5​         In autonomous mode, the vehicle must not start moving, until the system has remained in
+         “AS Driving” for at least 3s.
+T14.9​           Autonomous System Status Indicators (ASSIs)
+T14.9.1​         The vehicle must include three ASSIs that must indicate the status of the AS, as defined in
+         T14.8, correlating to illumination as shown:
+             AS Off       AS Ready                     AS Driving            AS Emergency     AS Finished
+             off          Yellow continuous            Yellow flashing       Blue flashing    Blue continuous
+         During “AS Driving” and “AS Emergency” the ASSIs must be flashing continuously with a
+         frequency between 2Hz and 5Hz and a duty cycle of 50%. The ASSIs must not perform any
+         other functions.
+T14.9.2​         One ASSI must be located on each side of the vehicle behind the driver’s compartment, in a
+         region 160mm below the top of the main hoop and 600mm above the ground. The third
+         ASSI must be located at the rear of the vehicle, on the vehicle centerline, in a region
+         160mm below the top of the main hoop and 100mm above the brake light.
+T14.9.3​         The entire surface of at least one ASSI must be visible from any angle of the vehicle from a
+         point 1.60m vertically from ground level, within 3m horizontal radius from the top of the
+         main hoop.
+T14.9.4​         Each ASSI must meet the requirements according to T11.10.
+T14.9.5​         The status “AS Emergency” has to be indicated by an intermittent sound with the following
+         parameters:
+          ●​ on-/off-frequency: 1Hz to 5Hz
+          ●​ duty cycle 50%
+          ●​ sound level between 80dBA and 90dBA, fast weighting in a radius of 2m around the
+             vehicle.
+          ●​ duration between 8s and 10s after entering “AS Emergency”
+T14.10​          Autonomous Missions
+T14.10.1​        The AS must at least implement the following missions:
+          ●​ [DC ONLY] Acceleration
+          ●​ [DC ONLY] Skidpad
+          ●​ [DC ONLY] Autocross
+          ●​ [DC ONLY] Trackdrive
+          ●​ EBS Test
+          ●​ Inspection
+          ●​ Manual Driving
+T14.10.2​        The Inspection Mission is defined by slowly spinning the drivetrain and actuating the
+         steering system with a sine wave while the vehicle is jacked up and all wheels are removed.
+         After 25s to 30s the AS must transition to “AS Finished”.
+T14.10.3​        It must be possible to select any mission without the use of an external device.
+T14.10.4​        The selected mission must be indicated by the Autonomous Mission Indicator (AMI).
+T14.10.5​        The AMI must be easily readable by any person standing next to the ASMS and can either
+         be part of the dashboard or located next to the ASMS.
+T14.11​          Autonomous System Form (ASF)
+T14.11.1​        Before the event, all teams must submit a clearly structured documentation of their entire
+         AS, including ASB, called ASF. Template for the same will be shared on the competition
+         website.
+T15​             AUTONOMOUS SYSTEM BRAKE (ASB)
+T15.1​           Technical Requirements
+T15.1.1​         To run in autonomous mode, the vehicle must be equipped with an ASB that features an

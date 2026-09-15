@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>fsd_control</name>
+  <version>0.1.0</version>
+  <description>Low-level control: speed PID + steering to actuator commands, and the CAN bridge to the VCU.</description>
+  <maintainer email="navalag123@gmail.com">team</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>can_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <!-- The MPC controller (fsd_control/core) needs cvxpy + a QP solver (OSQP),
+       which are pip packages, not rosdep keys:  pip install cvxpy osqp -->
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
