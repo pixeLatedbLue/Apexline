@@ -20,17 +20,27 @@ def minimum_curvature_raceline(centerline, left_cones, right_cones,
         centerline, left_cones, right_cones)
     allowed = np.clip(half_width - (car_width / 2 + safety), 0.0, None)
 
+    def second_difference(points):
+        return (np.roll(points, -1, axis=0) - 2.0 * points
+                + np.roll(points, 1, axis=0))
+
     def total_bending(shift):
-        line = centerline + shift[:, None] * normals
-        ahead = np.roll(line, -1, axis=0)
-        behind = np.roll(line, 1, axis=0)
-        bend = ahead - 2.0 * line + behind
-        return np.sum(bend[:, 0] ** 2 + bend[:, 1] ** 2)
+        """Bending energy and its exact gradient with respect to `shift`.
+
+        The gradient matters for more than speed. Without it SciPy estimates one
+        by finite differences, which costs len(shift) + 1 evaluations per step
+        and exhausts L-BFGS-B's default 15000-evaluation budget long before the
+        line converges. The run then reports failure and the safety net below
+        returns the centreline.
+        """
+        bend = second_difference(centerline + shift[:, None] * normals)
+        gradient = 2.0 * np.sum(second_difference(bend) * normals, axis=1)
+        return np.sum(bend ** 2), gradient
 
     bounds = [(-a, a) for a in allowed]
-    result = minimize(total_bending, np.zeros(len(centerline)),
+    result = minimize(total_bending, np.zeros(len(centerline)), jac=True,
                       method="L-BFGS-B", bounds=bounds,
-                      options={"maxiter": 500, "ftol": 1e-9})
+                      options={"maxiter": 5000, "ftol": 1e-9})
     shift = result.x
     raceline = centerline + shift[:, None] * normals
 

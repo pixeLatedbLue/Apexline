@@ -50,6 +50,30 @@ def test_raceline_stays_inside_corridor():
     assert "fallback_to_centerline" in info
 
 
+def test_raceline_converges_at_planner_resolution():
+    """Regression: the optimiser used to run out of function evaluations at the
+    planner's default 240 points, so every lap silently drove the centreline."""
+    t = np.linspace(0.0, 2.0 * np.pi, 720, endpoint=False)
+    radius = 40.0 + 6.0 * np.cos(3.0 * t) + 2.5 * np.sin(5.0 * t)
+    outline = np.column_stack([radius * np.cos(t), radius * np.sin(t)])
+    center = resample_loop(outline, 240)
+    dense = resample_loop(outline, 480)
+    tangent = np.roll(dense, -1, axis=0) - np.roll(dense, 1, axis=0)
+    tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
+    normal = np.column_stack([-tangent[:, 1], tangent[:, 0]])
+    line, shift, info = minimum_curvature_raceline(
+        center, dense + 1.5 * normal, dense - 1.5 * normal, return_info=True)
+
+    def bending(points):
+        bend = np.roll(points, -1, axis=0) - 2.0 * points + np.roll(points, 1, axis=0)
+        return np.sum(bend ** 2)
+
+    assert info["optimizer_success"], info["optimizer_message"]
+    assert not info["fallback_to_centerline"]
+    assert np.max(np.abs(shift)) > 0.3          # it actually uses the track width
+    assert bending(line) < bending(center)
+
+
 def test_zero_width_track_falls_back_to_centerline():
     R = 8.0
     center = _circle(R, n=120)

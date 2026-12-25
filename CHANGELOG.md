@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-26 — raceline optimiser now converges
+
+- **Bug:** `minimum_curvature_raceline` gave SciPy no gradient, so L-BFGS-B
+  estimated one by finite differences and hit its default 15000-evaluation limit
+  before converging. The safety net then returned the **centreline**. This happened
+  on both generated tracks (seeds 3 and 7) at every resolution tried, including the
+  planner's default 240 points.
+- **Fix:** supply the exact gradient and raise `maxiter` to 5000. It now converges on
+  both tracks in about 0.1 s. Checked with SciPy 1.11.4 and 1.18.1.
+- **Effect:** planning from mapped cones at 240 points, the computed lap time drops
+  from 28.5 s to 27.5 s (seed 7) and from 27.5 s to 26.9 s (seed 3).
+- **Not re-run in Gazebo.** The line now passes closer to the cones, so closed-loop
+  figures recorded before this change (DOO, off-course and lap times in
+  [HANDOFF.md](HANDOFF.md)) should be measured again.
+- Added a regression test. The old corridor test only checked that the
+  `fallback_to_centerline` key existed, not that it was false.
+
 ## 2026-07-03 — sim bring-up, ported control features, skidpad, and fixes
 
 Everything below was validated live in the Gazebo simulator (trackdrive + skidpad,
